@@ -57,10 +57,30 @@ describe('the real Long Beach dataset', () => {
     }
   })
 
+  // Every "Month D, YYYY" date in a quote, as an ISO date. The City writes months in full or
+  // abbreviated with a period ("Dec. 26, 2026", "Sept. 3"); other abbreviations are not months.
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  const pattern = new RegExp(`\\b(${months.join('|')}|[A-Z][a-z]{2,3}\\.) (\\d{1,2}), (\\d{4})\\b`, 'g')
+  const monthIndex = (word: string) => months.findIndex((month) =>
+    month === word || (word.endsWith('.') && month.startsWith(word.slice(0, -1))))
+  const quotedDates = (text: string) => [...text.matchAll(pattern)].flatMap((match) => {
+    const [, month = '', day = '', year = ''] = match
+    const index = monthIndex(month)
+    return index === -1 ? [] : [{ text: match[0], iso: `${year}-${String(index + 1).padStart(2, '0')}-${day.padStart(2, '0')}` }]
+  })
+
+  it.each([
+    ['January 5, 2027', ['2027-01-05']],
+    ['Dec. 26, 2026 – Jan. 8, 2027', ['2026-12-26', '2027-01-08']],
+    ['a one-time curbside collection will be available on Saturday, Jan. 9, 2027.', ['2027-01-09']],
+    ['Sept. 3, 2026 and Feb. 1, 2027', ['2026-09-03', '2027-02-01']],
+    ['Ave. 3, 2026 is not a date', []],
+  ])('reads the dated quote %j, abbreviated months included', (text, expected) => {
+    expect(quotedDates(text).map((date) => date.iso)).toEqual(expected)
+  })
+
   it('shows no "Month D, YYYY" date that had already passed when its page was saved', () => {
     // The City's own "Upcoming Dates" lists can keep past events; the app must not present them as upcoming.
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-    const pattern = new RegExp(`\\b(${months.join('|')}) (\\d{1,2}), (\\d{4})\\b`, 'g')
     const quotes = [...dataset.destinations.flatMap((d) => d.action), ...dataset.rules.flatMap((r) => [...r.evidence, ...r.tips])]
     const stale: string[] = []
     for (const quote of quotes) {
@@ -68,10 +88,8 @@ describe('the real Long Beach dataset', () => {
       if (source === undefined) continue
       // The Pacific-time date, as the app shows it.
       const saved = new Date(source.fetchedAt).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })
-      for (const match of quote.text.matchAll(pattern)) {
-        const [, month = '', day = '', year = ''] = match
-        const iso = `${year}-${String(months.indexOf(month) + 1).padStart(2, '0')}-${day.padStart(2, '0')}`
-        if (iso < saved) stale.push(`${match[0]} in ${quote.sourceId} (saved ${saved})`)
+      for (const date of quotedDates(quote.text)) {
+        if (date.iso < saved) stale.push(`${date.text} in ${quote.sourceId} (saved ${saved})`)
       }
     }
     expect(stale).toEqual([])
