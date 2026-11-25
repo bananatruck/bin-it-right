@@ -4,25 +4,11 @@
 // box ignored typing while the previous query's vanish animation played, so each answer lagged one query behind.
 
 import { isMain } from './is-main.ts'
-import { existsSync, readdirSync } from 'node:fs'
-import { homedir } from 'node:os'
-import { join } from 'node:path'
 import { chromium, type Page } from 'playwright-core'
+import { findChromium } from './find-chromium.ts'
 
 const url = process.argv[2] ?? 'https://bananatruck.github.io/bin-it-right/'
 
-function findChromium(): string {
-  const fromEnv = process.env.CHROMIUM_PATH
-  if (fromEnv !== undefined && existsSync(fromEnv)) return fromEnv
-  const cache = join(homedir(), '.cache', 'ms-playwright')
-  for (const dir of readdirSync(cache).filter((name) => name.startsWith('chromium-')).sort().reverse()) {
-    for (const candidate of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
-      const path = join(cache, dir, candidate)
-      if (existsSync(path)) return path
-    }
-  }
-  throw new Error('No Chromium found; set CHROMIUM_PATH')
-}
 
 async function ask(page: Page, query: string): Promise<string> {
   const input = page.locator('#search')
