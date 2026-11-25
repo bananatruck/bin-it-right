@@ -23,8 +23,10 @@ function loadWorker(fetchImpl: (request: Request) => Promise<Response>, release 
     return Promise.resolve({
       put: (request: Request | string, response: Response) => { s.set(key(request), response.clone()); return Promise.resolve() },
       match: (request: Request | string) => Promise.resolve(s.get(key(request))?.clone()),
-      addAll: async (requests: string[]) => {
-        const responses = await Promise.all(requests.map((r) => fetchImpl(new Request(key(r)))))
+      // Like Cache.addAll, a string becomes a Request with default options; a Request keeps its own,
+      // including its cache mode.
+      addAll: async (requests: Array<Request | string>) => {
+        const responses = await Promise.all(requests.map((r) => fetchImpl(typeof r === 'string' ? new Request(key(r)) : new Request(key(r), r))))
         if (responses.some((response) => !response.ok)) throw new Error('Precache request failed')
         requests.forEach((r, i) => {
           const response = responses[i]
@@ -54,7 +56,13 @@ function loadWorker(fetchImpl: (request: Request) => Promise<Response>, release 
     clients: { claim: () => Promise.resolve() },
   }
   const source = readFileSync(join(import.meta.dirname, '..', '..', 'public', 'sw.js'), 'utf8')
-  runInNewContext(source.replace('/* BUILD_RELEASE */ null', JSON.stringify(release)), { self, caches, fetch: fetchImpl, URL, Response, Array, Promise })
+  // In a worker, a relative Request URL resolves against the worker's own location.
+  const WorkerRequest = class extends Request {
+    constructor(input: RequestInfo | URL, init?: RequestInit) {
+      super(typeof input === 'string' ? new URL(input, self.location).href : input, init)
+    }
+  }
+  runInNewContext(source.replace('/* BUILD_RELEASE */ null', JSON.stringify(release)), { self, caches, fetch: fetchImpl, URL, Request: WorkerRequest, Response, Array, Promise })
   const waited: Array<Promise<unknown>> = []
   const fire = async (type: string, extra: Record<string, unknown> = {}) => {
     const waits: Array<Promise<unknown>> = []
@@ -81,6 +89,24 @@ describe('service worker (round 2 review)', () => {
       const url = new URL(path, 'https://example.github.io/bin-it-right/').href
       const request = path.includes('assets/') ? new Request(url) : navigate(url)
       expect(await (await worker.fire('fetch', { request }))?.text()).toBe(`release ${path.includes('assets/') ? url : new URL('index.html', url).href}`)
+    }
+  })
+
+  // GitHub Pages sends max-age=600, so a page fetched with the default cache mode can be the previous
+  // release's copy from the HTTP cache. Fetch: "reload" behaves as if there is no HTTP cache on the way
+  // to the network, and still updates it.
+  it('installs every release file from the network, not a fresh copy in the HTTP cache', async () => {
+    const modes: string[] = []
+    const worker = loadWorker((request) => {
+      modes.push(request.cache)
+      return Promise.resolve(new Response(request.cache === 'reload' || request.cache === 'no-store'
+        ? `release ${request.url}` : 'previous release from the HTTP cache'))
+    })
+    await worker.fire('install')
+    expect(modes).toHaveLength(defaultRelease.urls.length)
+    const cache = await worker.open('bin-it-right-test-release')
+    for (const url of defaultRelease.urls) {
+      expect(await (await cache.match(url))?.text()).not.toBe('previous release from the HTTP cache')
     }
   })
 
