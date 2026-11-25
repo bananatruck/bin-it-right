@@ -1,6 +1,6 @@
 import { Check, Copy, Mail, Phone } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { dataset } from '@/data'
 import type { Destination, Rule } from '@/data/schema'
 import type { Explanation, SearchResult } from '@/engine'
@@ -157,8 +157,10 @@ function HaulerNote() {
 function ContactBlock({ query }: { query: string }) {
   const { t } = useStrings()
   // "Copied" shows only while the text on the clipboard is the report on screen, so a language
-  // switch or a late clipboard reply cannot confirm a different report.
+  // switch or a late clipboard reply cannot confirm a different report. Only the latest copy
+  // attempt reports: an older one that settles later cannot replace its success or failure.
   const [copyResult, setCopyResult] = useState<{ kind: 'copied' | 'failed'; text: string } | null>(null)
+  const latestCopy = useRef(0)
   const { email, phone } = dataset.contact
   const report = t.gapReport(query)
   const copied = copyResult?.kind === 'copied' && copyResult.text === report
@@ -166,12 +168,14 @@ function ContactBlock({ query }: { query: string }) {
   const mailto = `mailto:${email}?subject=${encodeURIComponent(t.gapSubject(query))}&body=${encodeURIComponent(report)}`
   async function copy() {
     const text = report
+    const attempt = ++latestCopy.current
+    let kind: 'copied' | 'failed' = 'copied'
     try {
       await navigator.clipboard.writeText(text)
-      setCopyResult({ kind: 'copied', text })
     } catch {
-      setCopyResult({ kind: 'failed', text })
+      kind = 'failed'
     }
+    if (attempt === latestCopy.current) setCopyResult({ kind, text })
   }
   return (
     <section className="contact" aria-labelledby="contact-title">

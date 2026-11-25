@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { LocaleProvider } from './i18n/LocaleProvider'
@@ -178,6 +178,32 @@ describe('round 3 review', () => {
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     } finally {
       if (descriptor !== undefined) Object.defineProperty(navigator, 'clipboard', descriptor)
+      vi.restoreAllMocks()
+    }
+  })
+
+  // Only the latest copy attempt reports; an older one that settles later is ignored.
+  it.each([
+    ['a late English success keeps the Spanish failure', 'resolve', 'reject', 'No se pudo copiar. Selecciona y copia la consulta de abajo.'],
+    ['a late English failure keeps the Spanish confirmation', 'reject', 'resolve', 'Copiado'],
+  ] as const)('%s', async (_name, english, spanish, shown) => {
+    const user = renderApp()
+    const pending: Array<{ resolve: () => void; reject: (reason: unknown) => void }> = []
+    vi.spyOn(navigator.clipboard, 'writeText').mockImplementation(() => new Promise<void>((resolve, reject) => {
+      pending.push({ resolve, reject })
+    }))
+    try {
+      await user.click(screen.getByRole('button', { name: 'Aluminum foil' }))
+      await user.click(within(answer()).getByRole('button', { name: 'Copy a gap report' }))
+      await user.click(screen.getByRole('button', { name: 'Español' }))
+      const respuesta = () => screen.getByRole('region', { name: 'Respuesta' })
+      await user.click(within(respuesta()).getByRole('button', { name: 'Copiar consulta para la Ciudad' }))
+      const [first, second] = pending
+      if (first === undefined || second === undefined) throw new Error('Expected two copy attempts')
+      await act(() => { second[spanish](new Error('denied')); return Promise.resolve() })
+      await act(() => { first[english](new Error('denied')); return Promise.resolve() })
+      expect(within(respuesta()).getByText(shown)).toBeInTheDocument()
+    } finally {
       vi.restoreAllMocks()
     }
   })
