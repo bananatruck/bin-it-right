@@ -28,9 +28,9 @@ The steps below need the entrant, because they need a Devpost login or a recordi
    If the site changes before upload, or the file is not at hand, run `pnpm demo:record` again (see `docs/RECORDING.md`).
    Then watch it once.
    Optional: to narrate it yourself instead, read `submission/video/timed-script.md` over `bin-it-right-demo-nocaptions.mp4` and run `scripts/add-narration.sh your-voice.m4a`.
-3. Upload the video to YouTube (Public or Unlisted) or Vimeo, add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
+3. Upload the video to YouTube (Public or Unlisted) or Vimeo (title, description and tags are in the submit folder's SUBMIT.md), add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
 4. Start a new project on Devpost and paste each field from `DEVPOST.md`.
-   Put the video link in the "Video demo link" field.
+   Put the video link in the "Video demo link" field, replacing `VIDEO_URL_PENDING`.
    If the form shows questions that `DEVPOST.md` does not cover, answer them plainly; the form could not be seen tonight without logging in.
 5. Upload the gallery images listed in `DEVPOST.md` from `docs/screenshots/`.
 6. Select the Theme Track, "Rethinking Waste", and paste the Theme Track paragraph.
@@ -40,8 +40,9 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 ## Honest disclosure about AI assistance
 
 The rules do not ask about AI assistance, and they do not forbid AI-built entries or require the work to be done by the student personally.
+The owner's decision is to say plainly that AI coding agents built the project and to name the tools wherever a form asks; the list is under "AI tools used" in `DEVPOST.md`.
 This project was first built overnight on 2026-11-17 and refined in review rounds through 2026-12-01 by AI coding agents directed by the entrant, and the submission says so in plain words: see "How I built it" in `DEVPOST.md` and "How it was built" in the README.
-Keep that disclosure in the Devpost description.
+Keep that disclosure and the tool list in the Devpost description.
 If a judge or organizer asks, the README describes how the project was built and reviewed.
 
 ## Before recording, re-check
