@@ -10,7 +10,6 @@ import { findChromium } from './find-chromium.ts'
 const baseUrl = process.argv[2] ?? 'http://localhost:4791/bin-it-right/'
 const outDir = join(import.meta.dirname, '..', 'docs', 'screenshots')
 
-
 async function search(page: Page, query: string): Promise<void> {
   const input = page.locator('#search')
   await input.fill(query)

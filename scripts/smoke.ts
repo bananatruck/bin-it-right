@@ -9,7 +9,6 @@ import { findChromium } from './find-chromium.ts'
 
 const url = process.argv[2] ?? 'https://bananatruck.github.io/bin-it-right/'
 
-
 async function ask(page: Page, query: string): Promise<string> {
   const input = page.locator('#search')
   await input.fill(query)

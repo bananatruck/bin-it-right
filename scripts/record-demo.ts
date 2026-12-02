@@ -51,7 +51,6 @@ function checkFfmpeg(): void {
   if (missing.length > 0) throw new Error(`ffmpeg lacks: ${missing.join(', ')}. Install a full ffmpeg build before recording.`)
 }
 
-
 interface Cue {
   start: number
   end: number
