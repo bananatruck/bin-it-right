@@ -91,7 +91,8 @@ react, typescript, vite, tailwindcss, motion, vitest, testing-library, github-ac
 
 ## Video demo link
 
-TO FILL: the YouTube or Vimeo URL after uploading `submission/video/bin-it-right-demo-captioned.mp4` (2:46, recorded from the live site by `pnpm demo:record`) with `submission/video/bin-it-right-demo.srt` as its English subtitles.
+TO FILL: the YouTube or Vimeo URL after uploading `bin-it-right-demo-captioned.mp4` (2:55, recorded on 2026-12-01 by `pnpm demo:record` from a local production build of the 63-rule dataset) with `bin-it-right-demo.srt` as its English subtitles.
+The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
 
 ## Image gallery
 

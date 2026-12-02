@@ -21,8 +21,11 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 
 1. Log in to Devpost and register for Arbiter Hacks V1 at https://arbiter-hacks-v1.devpost.com/ if not already registered, choosing the Theme Track.
    Registration was not done tonight (agents do not log in or submit on the entrant's behalf).
-2. The demo video is already recorded from the live site: `submission/video/bin-it-right-demo-captioned.mp4` (2:46, captions burned in, no voice).
-   The video files are git-ignored, so they exist only on the machine that recorded them: if `submission/video/` is missing or empty, or the site changed since, run `pnpm demo:record` first (see `docs/RECORDING.md`).
+2. A new demo video was recorded on 2026-12-01 at 20:20 PST by `pnpm demo:record` from a local production build of the 63-rule dataset: `bin-it-right-demo-captioned.mp4` (2:55, captions burned in, no voice) with `bin-it-right-demo.srt`.
+   It was handed over outside the repository, because the video files are git-ignored.
+   The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
+   At 2:55 the new recording is close to the 3-minute limit; a recording on a less busy machine runs shorter.
+   If the site changes before upload, or the file is not at hand, run `pnpm demo:record` again (see `docs/RECORDING.md`).
    Then watch it once.
    Optional: to narrate it yourself instead, read `submission/video/timed-script.md` over `bin-it-right-demo-nocaptions.mp4` and run `scripts/add-narration.sh your-voice.m4a`.
 3. Upload the video to YouTube (Public or Unlisted) or Vimeo, add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
