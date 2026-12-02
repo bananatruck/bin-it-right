@@ -74,6 +74,17 @@ export function createMatcher(dataset: Dataset) {
     }
   }
 
+  // A rule's label is the City's heading, not a word chosen as a search term. A heading that is
+  // part of another rule's listed term ("Oil" for cooking oil, "motor oil" for used oil) names
+  // more than one item, so it asks "Did you mean" instead of answering outright.
+  const listed = dataset.rules.flatMap((rule) => [...rule.terms, ...rule.termsEs].map((term) => ({ rule, tokens: normalize(term).tokens })))
+  for (const [key, entry] of index) {
+    const ownTerms = [...entry.rule.terms, ...entry.rule.termsEs].map((term) => normalize(term).normalized)
+    if (ownTerms.includes(key)) continue
+    const shared = listed.some(({ rule, tokens }) => rule.id !== entry.rule.id && entry.normalized.tokens.every((token) => tokens.includes(token)))
+    if (shared) index.delete(key)
+  }
+
   function search(query: string): SearchResult {
     const normalized = normalize(query)
     const explanation: Explanation = {
