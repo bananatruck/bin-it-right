@@ -163,7 +163,7 @@ Fonts: Overpass (inspired by US highway signage) for headings and Atkinson Hyper
 
 ## How it was built
 
-This project was built overnight on 2026-11-17 by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
+This project was first built overnight on 2026-11-17 and refined in review rounds through 2026-12-01 by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
 The work covered the specification, source fetching, dataset, interface, matching engine, and validation tests.
 Every sorting rule was written from the saved City pages, audited against those pages, and checked by the provenance tests on every CI run.
 

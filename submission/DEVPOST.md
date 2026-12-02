@@ -47,7 +47,7 @@ It works offline after the first visit and has no accounts, no tracking and no A
 
 ### How I built it
 
-This project was built overnight by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
+This project was first built overnight on 2026-11-17 and refined in review rounds through 2026-12-01 by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
 The data is the core.
 A fetch script saves each City page or PDF with its URL, fetch time, SHA-256 hash and a text snapshot.
 Each rule stores its destination, the exact quotes it rests on, and the search terms that select it.
