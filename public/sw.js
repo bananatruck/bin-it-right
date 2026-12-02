@@ -24,6 +24,9 @@ self.addEventListener('install', (event) => {
   )
 })
 
+// Activation deletes older releases, including one that a still-open tab was loaded from. That tab
+// already has all of its code, because the app loads no code on demand (src/test/sw.test.ts,
+// "release switch"); hashed fonts that are the same in both releases stay in this release's cache.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches

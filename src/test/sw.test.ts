@@ -1,6 +1,6 @@
 // @vitest-environment node
 // Runs public/sw.js against in-memory fakes of the service-worker globals.
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { runInNewContext } from 'node:vm'
 
@@ -231,3 +231,18 @@ describe('service worker (round 2 review)', () => {
   })
 })
 
+
+// Activation deletes the previous release's cache while tabs of that release may still be open.
+// That is safe only because a page loads all of its code at startup: a tab never asks for a script
+// of its own release after it has loaded. Code split behind import() or React.lazy would break that.
+describe('release switch', () => {
+  it('leaves an open tab of the previous release nothing to load on demand', () => {
+    const root = join(import.meta.dirname, '..')
+    const sources = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((name) => /\.(ts|tsx)$/u.test(name) && !/\.test\.(ts|tsx)$/u.test(name) && !name.startsWith('test'))
+    expect(sources.length).toBeGreaterThan(0)
+    for (const name of sources) {
+      expect(readFileSync(join(root, name), 'utf8'), name).not.toMatch(/\bimport\s*\(|\blazy\s*\(/u)
+    }
+  })
+})
