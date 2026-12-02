@@ -5,6 +5,7 @@ import { createMatcher } from '@/engine'
 import { dataset, rawDataset } from './index'
 import { DatasetSchema } from './schema'
 import { validateDataset } from './validate'
+import { pacificDate, quotedDates } from '@/lib/dates'
 
 const root = join(import.meta.dirname, '..', '..')
 const readSnapshot = (path: string): string | undefined => {
@@ -57,18 +58,6 @@ describe('the real Long Beach dataset', () => {
     }
   })
 
-  // Every "Month D, YYYY" date in a quote, as an ISO date. The City writes months in full or
-  // abbreviated with a period ("Dec. 26, 2026", "Sept. 3"); other abbreviations are not months.
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-  const pattern = new RegExp(`\\b(${months.join('|')}|[A-Z][a-z]{2,3}\\.) (\\d{1,2}), (\\d{4})\\b`, 'g')
-  const monthIndex = (word: string) => months.findIndex((month) =>
-    month === word || (word.endsWith('.') && month.startsWith(word.slice(0, -1))))
-  const quotedDates = (text: string) => [...text.matchAll(pattern)].flatMap((match) => {
-    const [, month = '', day = '', year = ''] = match
-    const index = monthIndex(month)
-    return index === -1 ? [] : [{ text: match[0], iso: `${year}-${String(index + 1).padStart(2, '0')}-${day.padStart(2, '0')}` }]
-  })
-
   it.each([
     ['January 5, 2027', ['2027-01-05']],
     ['Dec. 26, 2026 – Jan. 8, 2027', ['2026-12-26', '2027-01-08']],
@@ -87,7 +76,7 @@ describe('the real Long Beach dataset', () => {
       const source = dataset.sources.find((s) => s.id === quote.sourceId)
       if (source === undefined) continue
       // The Pacific-time date, as the app shows it.
-      const saved = new Date(source.fetchedAt).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })
+      const saved = pacificDate(new Date(source.fetchedAt))
       for (const date of quotedDates(quote.text)) {
         if (date.iso < saved) stale.push(`${date.text} in ${quote.sourceId} (saved ${saved})`)
       }

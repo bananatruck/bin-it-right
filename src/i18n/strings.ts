@@ -23,6 +23,7 @@ export interface UiStrings {
   sourceShort: string
   opensInNewTab: string
   textOmitted: string
+  pastDateNote: string
   tipsLabel: string
   howToLabel: string
   haulerLabel: string
@@ -108,6 +109,7 @@ export const strings: Record<Locale, UiStrings> = {
     sourceShort: 'Source',
     opensInNewTab: '(opens in a new tab)',
     textOmitted: 'Some of the City text is left out here.',
+    pastDateNote: 'A date in this quote has passed. Check the City page for current dates.',
     tipsLabel: 'City tips',
     howToLabel: 'How to do it',
     haulerLabel: 'Who collects your carts',
@@ -227,6 +229,7 @@ export const strings: Record<Locale, UiStrings> = {
     sourceShort: 'Fuente',
     opensInNewTab: '(se abre en una pestaña nueva)',
     textOmitted: 'Aquí se omite parte del texto de la Ciudad.',
+    pastDateNote: 'Una fecha de esta cita ya pasó. Consulta la página de la Ciudad para ver las fechas actuales.',
     tipsLabel: 'Consejos de la Ciudad',
     howToLabel: 'Cómo hacerlo',
     haulerLabel: 'Quién recoge tus residuos',
