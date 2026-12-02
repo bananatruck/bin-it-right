@@ -30,7 +30,7 @@ The steps below need the entrant, because they need a Devpost login or a recordi
    Optional: to narrate it yourself instead, read `submission/video/timed-script.md` over `bin-it-right-demo-nocaptions.mp4` and run `scripts/add-narration.sh your-voice.m4a`.
 3. Upload the video to YouTube (Public or Unlisted) or Vimeo (title, description and tags are in the submit folder's SUBMIT.md), add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
 4. Start a new project on Devpost and paste each field from `DEVPOST.md`.
-   Put the video link in the "Video demo link" field, replacing `VIDEO_URL_PENDING`.
+   Put the video link in the "Video demo link" field, replacing `https://youtu.be/jFwNLfNTOHM`.
    If the form shows questions that `DEVPOST.md` does not cover, answer them plainly; the form could not be seen tonight without logging in.
 5. Upload the gallery images listed in `DEVPOST.md` from `docs/screenshots/`.
 6. Select the Theme Track, "Rethinking Waste", and paste the Theme Track paragraph.
