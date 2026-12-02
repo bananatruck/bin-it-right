@@ -1,8 +1,9 @@
 // @vitest-environment node
 // Runs public/sw.js against in-memory fakes of the service-worker globals.
 import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
 
 type Handler = (event: Record<string, unknown>) => void
 
@@ -231,18 +232,47 @@ describe('service worker (round 2 review)', () => {
   })
 })
 
-
 // Activation deletes the previous release's cache while tabs of that release may still be open.
 // That is safe only because a page loads all of its code at startup: a tab never asks for a script
 // of its own release after it has loaded. Code split behind import() or React.lazy would break that.
+// The source is parsed, so comments, spacing and strings cannot hide or fake an on-demand load.
+function onDemandLoads(fileName: string, text: string): string[] {
+  const found: string[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      const callee = node.expression
+      const isLazy = (ts.isIdentifier(callee) && callee.text === 'lazy')
+        || (ts.isPropertyAccessExpression(callee) && callee.name.text === 'lazy')
+      if (callee.kind === ts.SyntaxKind.ImportKeyword || isLazy) found.push(node.getText())
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS))
+  return found
+}
+
 describe('release switch', () => {
+  it.each([
+    ["import('./Screen')", 1],
+    ["import /* chunk */ ('./Screen')", 1],
+    ["import(\n  // chunk\n  './Screen')", 1],
+    ["lazy(() => Promise.resolve({ default: () => null }))", 1],
+    ["React.lazy(() => Promise.resolve({ default: () => null }))", 1],
+    ["import { lazy } from 'react'", 0],
+    ["const text = 'import(\\'./Screen\\')' // import('./Screen')", 0],
+    ["const url = import.meta.env.BASE_URL", 0],
+  ])('counts %j as %i on-demand load', (text, count) => {
+    expect(onDemandLoads('probe.tsx', text)).toHaveLength(count)
+  })
+
   it('leaves an open tab of the previous release nothing to load on demand', () => {
     const root = join(import.meta.dirname, '..')
+    // Every application source file: tests and the src/test directory only run under Vitest.
     const sources = readdirSync(root, { recursive: true, encoding: 'utf8' })
-      .filter((name) => /\.(ts|tsx)$/u.test(name) && !/\.test\.(ts|tsx)$/u.test(name) && !name.startsWith('test'))
-    expect(sources.length).toBeGreaterThan(0)
+      .filter((name) => /\.(ts|tsx)$/u.test(name) && !/\.test\.(ts|tsx)$/u.test(name) && name.split(sep)[0] !== 'test')
+    expect(sources).toContain('main.tsx')
     for (const name of sources) {
-      expect(readFileSync(join(root, name), 'utf8'), name).not.toMatch(/\bimport\s*\(|\blazy\s*\(/u)
+      expect(onDemandLoads(name, readFileSync(join(root, name), 'utf8')), name).toEqual([])
     }
   })
 })
