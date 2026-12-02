@@ -143,7 +143,7 @@ src/engine/      normalisation, similarity, matcher and their tests
 src/components/  app components and the third-party UI components
 src/i18n/        English and Spanish interface text (no rule text)
 data/snapshots/  saved text of every City page, with URL, fetch time and hash
-scripts/         source fetcher and screenshot script
+scripts/         source fetcher, screenshots, smoke check, demo recorder, narration, Chromium finder
 docs/SPEC.md     specification: hackathon rules as read, data model, matching, UI, tests
 design/mockups/  generated mock-ups used for visual direction
 submission/      Devpost form draft, video script and submission checklist
