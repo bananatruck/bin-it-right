@@ -49,7 +49,8 @@ If a judge or organizer asks, the README describes how the project was built and
 - The quick picks give the answers the script names: "Pizza box" to the green organics cart, "Battery" to "Did you mean" with household and lithium batteries, "Aluminum foil" to "No official rule found in this app", and in Spanish "Bolsa de plástico" to "Basura".
 - The CI badge or Actions tab shows the latest run passing.
 - Dated content (household hazardous waste event dates from Dec. 12, 2026, the Treecycling window of Dec. 26, 2026 to Jan. 8, 2027) is still current.
-  If not, refresh it in this order:
+  Once a quoted "Month D, YYYY" date has passed, the app shows a note under that quote saying a date in it has passed, but it still quotes the City's "Upcoming Dates" wording, so the source must be re-read.
+  If not current, refresh it in this order:
   1. `pnpm sources:fetch` re-saves the City pages (it changes only `data/snapshots/` and `src/data/sources.json`).
   2. Open the [Treecycling source](https://www.longbeach.gov/lbrecycles/news/2027-holiday-treecycling/) and compare its dates with today's Pacific date and every `lb-treecycling` quote in `src/data/destinations.json` and `src/data/rules.json`.
      Check the drop-off window, currently Dec. 26, 2026 to Jan. 8, 2027, and the separate Jan. 9, 2027 pickup with its 6 a.m. deadline.
