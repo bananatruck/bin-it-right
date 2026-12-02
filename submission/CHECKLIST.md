@@ -21,13 +21,16 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 
 1. Log in to Devpost and register for Arbiter Hacks V1 at https://arbiter-hacks-v1.devpost.com/ if not already registered, choosing the Theme Track.
    Registration was not done tonight (agents do not log in or submit on the entrant's behalf).
-2. The demo video is already recorded from the live site: `submission/video/bin-it-right-demo-captioned.mp4` (2:46, captions burned in, no voice).
-   The video files are git-ignored, so they exist only on the machine that recorded them: if `submission/video/` is missing or empty, or the site changed since, run `pnpm demo:record` first (see `docs/RECORDING.md`).
+2. A new demo video was recorded on 2026-12-01 at 20:20 PST by `pnpm demo:record` from a local production build of the 63-rule dataset: `bin-it-right-demo-captioned.mp4` (2:55, captions burned in, no voice) with `bin-it-right-demo.srt`.
+   It was handed over outside the repository, because the video files are git-ignored.
+   The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
+   At 2:55 the new recording is close to the 3-minute limit; a recording on a less busy machine runs shorter.
+   If the site changes before upload, or the file is not at hand, run `pnpm demo:record` again (see `docs/RECORDING.md`).
    Then watch it once.
    Optional: to narrate it yourself instead, read `submission/video/timed-script.md` over `bin-it-right-demo-nocaptions.mp4` and run `scripts/add-narration.sh your-voice.m4a`.
-3. Upload the video to YouTube (Public or Unlisted) or Vimeo, add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
+3. Upload the video to YouTube (Public or Unlisted) or Vimeo (title, description and tags are under "YouTube upload" in `DEVPOST.md`), add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
 4. Start a new project on Devpost and paste each field from `DEVPOST.md`.
-   Put the video link in the "Video demo link" field.
+   Put the video link in the "Video demo link" field, replacing `https://youtu.be/jFwNLfNTOHM`.
    If the form shows questions that `DEVPOST.md` does not cover, answer them plainly; the form could not be seen tonight without logging in.
 5. Upload the gallery images listed in `DEVPOST.md` from `docs/screenshots/`.
 6. Select the Theme Track, "Rethinking Waste", and paste the Theme Track paragraph.
@@ -37,8 +40,9 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 ## Honest disclosure about AI assistance
 
 The rules do not ask about AI assistance, and they do not forbid AI-built entries or require the work to be done by the student personally.
-This project was built overnight by AI coding agents directed by the entrant, and the submission says so in plain words: see "How I built it" in `DEVPOST.md` and "How it was built" in the README.
-Keep that disclosure in the Devpost description.
+The owner's decision is to say plainly that AI coding agents built the project and to name the tools wherever a form asks; the list is under "AI tools used" in `DEVPOST.md`.
+This project was first built overnight on 2026-11-17 and refined in review rounds through 2026-12-01 by AI coding agents directed by the entrant, and the submission says so in plain words: see "How I built it" in `DEVPOST.md` and "How it was built" in the README.
+Keep that disclosure and the tool list in the Devpost description.
 If a judge or organizer asks, the README describes how the project was built and reviewed.
 
 ## Before recording, re-check
@@ -46,7 +50,8 @@ If a judge or organizer asks, the README describes how the project was built and
 - The quick picks give the answers the script names: "Pizza box" to the green organics cart, "Battery" to "Did you mean" with household and lithium batteries, "Aluminum foil" to "No official rule found in this app", and in Spanish "Bolsa de plástico" to "Basura".
 - The CI badge or Actions tab shows the latest run passing.
 - Dated content (household hazardous waste event dates from Dec. 12, 2026, the Treecycling window of Dec. 26, 2026 to Jan. 8, 2027) is still current.
-  If not, refresh it in this order:
+  Once a quoted "Month D, YYYY" date has passed, the app shows a note under that quote saying a date in it has passed, but it still quotes the City's "Upcoming Dates" wording, so the source must be re-read.
+  If not current, refresh it in this order:
   1. `pnpm sources:fetch` re-saves the City pages (it changes only `data/snapshots/` and `src/data/sources.json`).
   2. Open the [Treecycling source](https://www.longbeach.gov/lbrecycles/news/2027-holiday-treecycling/) and compare its dates with today's Pacific date and every `lb-treecycling` quote in `src/data/destinations.json` and `src/data/rules.json`.
      Check the drop-off window, currently Dec. 26, 2026 to Jan. 8, 2027, and the separate Jan. 9, 2027 pickup with its 6 a.m. deadline.

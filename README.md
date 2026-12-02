@@ -54,7 +54,7 @@ Each source in `src/data/sources.json` records its URL, title, format, fetch tim
 Each rule in `src/data/rules.json` records its destination, one or more evidence quotes, optional tips, and the search terms that select it.
 
 The rules apply to City-serviced accounts.
-The City says that residents served by a permitted private hauler should contact that hauler, and the app shows this note, with the City's sentence, on every answer.
+The City says that residents served by a permitted private hauler should contact that hauler, and the app shows this note, with the City's sentence, on answers that depend on City collection (the carts and City pickups), not on public drop-offs.
 
 ## How trust is enforced
 
@@ -143,7 +143,7 @@ src/engine/      normalisation, similarity, matcher and their tests
 src/components/  app components and the third-party UI components
 src/i18n/        English and Spanish interface text (no rule text)
 data/snapshots/  saved text of every City page, with URL, fetch time and hash
-scripts/         source fetcher and screenshot script
+scripts/         source fetcher, screenshots, smoke check, demo recorder, narration, Chromium finder
 docs/SPEC.md     specification: hackathon rules as read, data model, matching, UI, tests
 design/mockups/  generated mock-ups used for visual direction
 submission/      Devpost form draft, video script and submission checklist
@@ -163,7 +163,7 @@ Fonts: Overpass (inspired by US highway signage) for headings and Atkinson Hyper
 
 ## How it was built
 
-This project was built overnight on 2026-11-17 by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
+This project was first built overnight on 2026-11-17 and refined in review rounds through 2026-12-01 by AI coding agents directed by Kesh and reviewed by independent automated reviewers.
 The work covered the specification, source fetching, dataset, interface, matching engine, and validation tests.
 Every sorting rule was written from the saved City pages, audited against those pages, and checked by the provenance tests on every CI run.
 

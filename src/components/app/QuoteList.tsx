@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { dataset } from '@/data'
 import type { Quote } from '@/data/schema'
 import { useStrings } from '@/i18n/useLocale'
+import { pacificDate, quotedDates } from '@/lib/dates'
 import { formatFetchedDate } from '@/lib/format'
 import { groupQuotes } from '@/lib/labels'
 
@@ -14,13 +15,17 @@ interface QuoteListProps {
 }
 
 // Quotes from one page are shown as one excerpt; "[…]" marks City text left out between them.
+// A quote is kept word for word even when a date in it has passed (the City's "Upcoming Dates"
+// lists can say upcoming for a past date), so a note under it says that the date has passed.
 export function QuoteList({ quotes, variant = 'evidence' }: QuoteListProps) {
   const { locale, t } = useStrings()
+  const today = pacificDate(new Date())
   return (
     <ul className="flex flex-col gap-3" role="list">
       {groupQuotes(quotes).map((group, index) => {
         const source = sourcesById.get(group.sourceId)
         if (source === undefined) return null
+        const hasPastDate = group.texts.some((text) => quotedDates(text).some((date) => date.iso < today))
         return (
           <li key={`${group.sourceId}-${String(index)}`}>
             <figure className={variant === 'evidence' ? 'quote quote--evidence' : 'quote'}>
@@ -37,6 +42,7 @@ export function QuoteList({ quotes, variant = 'evidence' }: QuoteListProps) {
                   </Fragment>
                 ))}
               </blockquote>
+              {hasPastDate && <p className="quote__note">{t.pastDateNote}</p>}
               <figcaption className="quote__source">
                 <a href={source.url} target="_blank" rel="noreferrer" className="quote__link">
                   <span>{t.sourceLine(source.title, formatFetchedDate(source.fetchedAt, locale))}</span>
