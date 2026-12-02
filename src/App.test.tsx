@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { LocaleProvider } from './i18n/LocaleProvider'
@@ -157,6 +157,55 @@ describe('round 3 review', () => {
     expect(within(answer()).getByRole('button', { name: 'Copied' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Español' }))
     expect(within(screen.getByRole('region', { name: 'Respuesta' })).getByRole('button', { name: 'Copiar consulta para la Ciudad' })).toBeInTheDocument()
+  })
+
+  it.each(['denied', 'unavailable'])('offers a selectable report when the clipboard is %s', async (failure) => {
+    const user = renderApp()
+    const descriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    if (failure === 'denied') vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+    else Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })
+    try {
+      await user.click(screen.getByRole('button', { name: 'Aluminum foil' }))
+      await user.click(within(answer()).getByRole('button', { name: 'Copy a gap report' }))
+      expect(within(answer()).getByRole('alert')).toHaveTextContent('Could not copy. Select and copy the report below.')
+      const fallback = within(answer()).getByRole('textbox', { name: 'Gap report' })
+      expect(fallback).toHaveAttribute('readonly')
+      const mailto = within(answer()).getByRole('link', { name: /lbrecycles@longbeach.gov/ }).getAttribute('href')
+      if (mailto === null) throw new Error('Missing report email link')
+      expect(fallback).toHaveValue(new URL(mailto).searchParams.get('body'))
+      expect(within(answer()).queryByRole('button', { name: 'Copied' })).not.toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: 'Español' }))
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    } finally {
+      if (descriptor !== undefined) Object.defineProperty(navigator, 'clipboard', descriptor)
+      vi.restoreAllMocks()
+    }
+  })
+
+  // Only the latest copy attempt reports; an older one that settles later is ignored.
+  it.each([
+    ['a late English success keeps the Spanish failure', 'resolve', 'reject', 'No se pudo copiar. Selecciona y copia la consulta de abajo.'],
+    ['a late English failure keeps the Spanish confirmation', 'reject', 'resolve', 'Copiado'],
+  ] as const)('%s', async (_name, english, spanish, shown) => {
+    const user = renderApp()
+    const pending: Array<{ resolve: () => void; reject: (reason: unknown) => void }> = []
+    vi.spyOn(navigator.clipboard, 'writeText').mockImplementation(() => new Promise<void>((resolve, reject) => {
+      pending.push({ resolve, reject })
+    }))
+    try {
+      await user.click(screen.getByRole('button', { name: 'Aluminum foil' }))
+      await user.click(within(answer()).getByRole('button', { name: 'Copy a gap report' }))
+      await user.click(screen.getByRole('button', { name: 'Español' }))
+      const respuesta = () => screen.getByRole('region', { name: 'Respuesta' })
+      await user.click(within(respuesta()).getByRole('button', { name: 'Copiar consulta para la Ciudad' }))
+      const [first, second] = pending
+      if (first === undefined || second === undefined) throw new Error('Expected two copy attempts')
+      await act(() => { second[spanish](new Error('denied')); return Promise.resolve() })
+      await act(() => { first[english](new Error('denied')); return Promise.resolve() })
+      expect(within(respuesta()).getByText(shown)).toBeInTheDocument()
+    } finally {
+      vi.restoreAllMocks()
+    }
   })
 
   it('pins each saved-copy link to the commit the dataset was built from', async () => {

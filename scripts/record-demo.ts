@@ -8,20 +8,21 @@
 // Needs:
 //   - ffmpeg on PATH with the libx264 encoder and the subtitles (libass), drawtext and pad filters;
 //     the script checks these before it starts a browser;
-//   - a Chromium binary: set CHROMIUM_PATH, or have Playwright's browser cache in ~/.cache/ms-playwright;
+//   - a Chromium binary: `pnpm exec playwright-core install chromium`, or set CHROMIUM_PATH (see find-chromium.ts);
 //   - Playwright's own ffmpeg build, which recordVideo uses: `pnpm exec playwright-core install ffmpeg`.
 // Record the live site or a production preview (`pnpm build && pnpm preview`); the dev server has no
 // service worker, so the offline scene cannot work there. The video files are git-ignored.
 //
 // Captions are neutral descriptions of what is on screen. Nothing is presented as anyone speaking.
 
+import { isMain } from './is-main.ts'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium, type Locator, type Page } from 'playwright-core'
 import rules from '../src/data/rules.json' with { type: 'json' }
 import savedSources from '../src/data/sources.json' with { type: 'json' }
+import { findChromium } from './find-chromium.ts'
 
 const url = process.argv[2] ?? 'https://bananatruck.github.io/bin-it-right/'
 const outDir = join(import.meta.dirname, '..', 'submission', 'video')
@@ -48,19 +49,6 @@ function checkFfmpeg(): void {
   const run = (flag: string) => execFileSync('ffmpeg', ['-hide_banner', flag], { encoding: 'utf8' })
   const missing = missingFfmpegFeatures(run('-filters'), run('-encoders'))
   if (missing.length > 0) throw new Error(`ffmpeg lacks: ${missing.join(', ')}. Install a full ffmpeg build before recording.`)
-}
-
-function findChromium(): string {
-  const fromEnv = process.env.CHROMIUM_PATH
-  if (fromEnv !== undefined && existsSync(fromEnv)) return fromEnv
-  const cache = join(homedir(), '.cache', 'ms-playwright')
-  for (const dir of readdirSync(cache).filter((name) => name.startsWith('chromium-')).sort().reverse()) {
-    for (const candidate of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
-      const path = join(cache, dir, candidate)
-      if (existsSync(path)) return path
-    }
-  }
-  throw new Error('No Chromium found; set CHROMIUM_PATH')
 }
 
 interface Cue {
@@ -327,4 +315,4 @@ async function main(): Promise<void> {
 }
 
 // Only record when run as a script, so tests can import the helpers above.
-if (import.meta.main) await main()
+if (isMain(import.meta)) await main()

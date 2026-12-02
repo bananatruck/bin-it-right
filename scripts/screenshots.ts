@@ -1,27 +1,14 @@
 // Captures README screenshots of a running build in headless Chromium.
 // Usage: pnpm build && pnpm preview --port 4791 &   then   pnpm screenshots [baseUrl]
-// Needs a Chromium binary: set CHROMIUM_PATH, or have Playwright's browser cache in ~/.cache/ms-playwright.
+// Needs a Chromium binary: `pnpm exec playwright-core install chromium`, or set CHROMIUM_PATH (see find-chromium.ts).
 
-import { existsSync, mkdirSync, readdirSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium, type Page } from 'playwright-core'
+import { findChromium } from './find-chromium.ts'
 
 const baseUrl = process.argv[2] ?? 'http://localhost:4791/bin-it-right/'
 const outDir = join(import.meta.dirname, '..', 'docs', 'screenshots')
-
-function findChromium(): string {
-  const fromEnv = process.env.CHROMIUM_PATH
-  if (fromEnv !== undefined && existsSync(fromEnv)) return fromEnv
-  const cache = join(homedir(), '.cache', 'ms-playwright')
-  for (const dir of readdirSync(cache).filter((name) => name.startsWith('chromium-')).sort().reverse()) {
-    for (const candidate of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
-      const path = join(cache, dir, candidate)
-      if (existsSync(path)) return path
-    }
-  }
-  throw new Error('No Chromium found; set CHROMIUM_PATH')
-}
 
 async function search(page: Page, query: string): Promise<void> {
   const input = page.locator('#search')

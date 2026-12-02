@@ -3,7 +3,10 @@
 // GitHub Pages serves every project of an account from one origin, so this worker only
 // ever touches caches whose names start with its own prefix.
 const PREFIX = 'bin-it-right-'
-const CACHE = `${PREFIX}v2`
+// The production build replaces this marker with its release id and complete asset list.
+const RELEASE = /* BUILD_RELEASE */ null
+if (RELEASE === null) throw new Error('Missing precache release')
+const CACHE = `${PREFIX}${RELEASE.version}`
 const SCOPE = self.registration.scope
 
 const inScope = (url) => typeof url === 'string' && url.startsWith(SCOPE)
@@ -11,12 +14,19 @@ const inScope = (url) => typeof url === 'string' && url.startsWith(SCOPE)
 // and servers may answer with "Vary: Origin". The files are static and hashed, so Vary is ignored.
 const MATCH = { ignoreVary: true }
 
+// The release's files come from the network: GitHub Pages lets browsers reuse its pages for ten
+// minutes, so the default cache mode could store the previous release's page with this release's
+// scripts. "reload" skips the HTTP cache on the way to the network and still updates it (Fetch).
 self.addEventListener('install', (event) => {
+  const requests = RELEASE.urls.map((url) => new Request(url, { cache: 'reload' }))
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(['./', './index.html'])).then(() => self.skipWaiting()),
+    caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()),
   )
 })
 
+// Activation deletes older releases, including one that a still-open tab was loaded from. That tab
+// already has all of its code, because the app loads no code on demand (src/test/sw.test.ts,
+// "release switch"); hashed fonts that are the same in both releases stay in this release's cache.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
@@ -32,6 +42,8 @@ const isAppPage = (url) => {
   return path === SCOPE_PATH || path === `${SCOPE_PATH}index.html`
 }
 
+// Installation stages the complete shell and dependencies before activation deletes older releases.
+// A rejected addAll keeps the previous worker active and its complete cache untouched.
 // The page sends the files it has already loaded (page, scripts, styles, fonts), so the very first
 // visit is enough to work offline. Only files inside this app's scope are cached. addAll stores all
 // of them or none, and only then does the saved app page (./index.html) move to the new version,
@@ -39,6 +51,8 @@ const isAppPage = (url) => {
 self.addEventListener('message', (event) => {
   const data = event.data
   if (data === null || typeof data !== 'object' || data.type !== 'precache' || !Array.isArray(data.urls)) return
+  // These are the copies the page has just loaded, so the default cache mode is right here:
+  // fetching them again from the network could pair a newer page with the scripts of this one.
   const urls = data.urls.filter(inScope)
   const page = urls.find(isAppPage)
   event.waitUntil(
