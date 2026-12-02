@@ -11,7 +11,7 @@ const readSnapshot = (path: string) => readFileSync(join(root, path), 'utf8')
 const matcher = createMatcher(dataset)
 
 describe('answers pinned to their City source', () => {
-  // CodeRabbit asked (PR #1, src/data/rules.json:495) for clean and food-soiled pizza boxes to be split.
+  // A review asked (PR #1, src/data/rules.json:495) for clean and food-soiled pizza boxes to be split.
   // The City does not split them: its green-cart list gives pizza boxes as food-soiled paper, so the app follows it.
   it('ties the pizza-box answer to the City sentence that lists pizza boxes, and to its saved page', () => {
     const result = matcher.search('pizza box')
