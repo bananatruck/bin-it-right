@@ -24,6 +24,9 @@ export default defineConfig({
           const output = bundle[name]
           if (output !== undefined) hash.update(name).update(output.type === 'chunk' ? output.code : output.source)
         }
+        // The release is everything the offline app needs, the files of public/ included: index.html
+        // links favicon.svg and manifest.webmanifest. They deploy together with the rest of dist, and if
+        // any request fails the install fails as a whole and the previous worker stays (public/sw.js).
         const release = {
           version: hash.digest('hex'),
           urls: ['./', ...Object.keys(bundle).map((name) => `./${name}`),
