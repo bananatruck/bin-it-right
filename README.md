@@ -54,7 +54,7 @@ Each source in `src/data/sources.json` records its URL, title, format, fetch tim
 Each rule in `src/data/rules.json` records its destination, one or more evidence quotes, optional tips, and the search terms that select it.
 
 The rules apply to City-serviced accounts.
-The City says that residents served by a permitted private hauler should contact that hauler, and the app shows this note, with the City's sentence, on every answer.
+The City says that residents served by a permitted private hauler should contact that hauler, and the app shows this note, with the City's sentence, on answers that depend on City collection (the carts and City pickups), not on public drop-offs.
 
 ## How trust is enforced
 
