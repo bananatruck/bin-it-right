@@ -42,7 +42,8 @@ export interface UiStrings {
   gapReport: (query: string) => string
   searchSubmit: string
   announceAnswer: (destination: string, item: string) => string
-  announceSuggestions: (count: number) => string
+  announceSuggestions: (query: string, count: number) => string
+  announceNoRule: (query: string) => string
   copyFailed: string
   gapReportLabel: string
   copied: string
@@ -135,7 +136,8 @@ export const strings: Record<Locale, UiStrings> = {
       ].join('\n'),
     searchSubmit: 'Search',
     announceAnswer: (destination, item) => `${item}: ${destination}`,
-    announceSuggestions: (count) => `No exact match. ${count} ${count === 1 ? 'suggestion' : 'suggestions'}.`,
+    announceSuggestions: (query, count) => `No exact match for "${query}". ${count} ${count === 1 ? 'suggestion' : 'suggestions'}.`,
+    announceNoRule: (query) => `No official rule found in this app for "${query}"`,
     copyFailed: 'Could not copy. Select and copy the report below.',
     gapReportLabel: 'Gap report',
     copied: 'Copied',
@@ -257,7 +259,8 @@ export const strings: Record<Locale, UiStrings> = {
       ].join('\n'),
     searchSubmit: 'Buscar',
     announceAnswer: (destination, item) => `${item}: ${destination}`,
-    announceSuggestions: (count) => `No hay coincidencia exacta. ${count} ${count === 1 ? 'sugerencia' : 'sugerencias'}.`,
+    announceSuggestions: (query, count) => `No hay coincidencia exacta para "${query}". ${count} ${count === 1 ? 'sugerencia' : 'sugerencias'}.`,
+    announceNoRule: (query) => `No encontramos una regla oficial en esta app para "${query}"`,
     copyFailed: 'No se pudo copiar. Selecciona y copia la consulta de abajo.',
     gapReportLabel: 'Consulta para la Ciudad',
     copied: 'Copiado',
