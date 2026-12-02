@@ -3,7 +3,7 @@
 Every field below is drafted for the Arbiter Hacks V1 project form.
 The rules require a public code repository, a demo video of 2 to 3 minutes on YouTube or Vimeo, a written description (what it does, how you built it, what you'd do next), and, for the Theme Track, one paragraph stating the waste problem and how success would be measured.
 The video link is the literal placeholder https://youtu.be/jFwNLfNTOHM until the video is uploaded.
-The same fields, ready to paste, are in the submit folder's SUBMIT.md.
+The YouTube title, description and tags for the video are under "YouTube upload" below.
 
 ## Project name
 
@@ -97,6 +97,45 @@ https://youtu.be/jFwNLfNTOHM
 Upload `bin-it-right-demo-captioned.mp4` (2:55, 1920 by 1080, recorded on 2026-12-01 from a production build of the 63-rule dataset) with `bin-it-right-demo.srt` as its English subtitles.
 The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
 
+## YouTube upload
+
+Use these when uploading the video.
+Vimeo accepts the same text.
+
+### Title (71 characters)
+
+```text
+Bin It Right: the City of Long Beach's own sorting rules, quoted (demo)
+```
+
+### Description
+
+```text
+Bin It Right tells a Long Beach resident which cart or drop-off an item goes to, using only the City of Long Beach's published sorting rules.
+Every answer quotes the City's rule word for word, links the City page and shows the date it was saved.
+Ambiguous words get "Did you mean" instead of a guess, and items with no published rule get "No official rule found in this app" with the City's contact details.
+Spanish mode shows the City's own Spanish wording. The app works offline after the first visit and uses no AI model at runtime.
+
+Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".
+Live app: https://bananatruck.github.io/bin-it-right/
+Code: https://github.com/bananatruck/bin-it-right
+
+This video has no voice. English captions are burned in.
+Built by AI coding agents directed by the entrant; the project page lists the tools.
+```
+
+### Tags
+
+```text
+bin it right, long beach, recycling, waste sorting, which bin, composting, household hazardous waste, Arbiter Hacks, Arbiter Hacks V1, hackathon, React, TypeScript, offline web app, accessibility
+```
+
+### Other settings
+
+- Visibility: Public or Unlisted. The rules say YouTube or Vimeo, and either link works when logged out.
+- Audience: not made for kids.
+- Subtitles: upload `submission/video/bin-it-right-demo.srt` as English subtitles.
+
 ## AI tools used
 
 AI coding agents built this project, directed and reviewed by the entrant.
@@ -113,7 +152,7 @@ The app itself uses no AI model at runtime and makes no network calls when searc
 
 ## Image gallery
 
-Upload from `docs/screenshots/`, in this order (the submit folder has them numbered 01 to 06):
+Upload from `docs/screenshots/`, in this order (upload them in this numbered order):
 
 1. `phone-answer-pizza-box.png`: an answer with the City's quote and source.
 2. `phone-did-you-mean-battery.png`: "Did you mean" for an ambiguous word.
@@ -122,4 +161,4 @@ Upload from `docs/screenshots/`, in this order (the submit folder has them numbe
 5. `desktop-home.png`: search and the full rule list.
 6. `desktop-hazardous.png`: a hazardous waste answer with tips.
 
-Project thumbnail (1280 by 720): a frame from the demo video showing the home page, `thumbnail.png` in the submit folder.
+Project thumbnail (1280 by 720): a frame from the demo video showing the home page.
