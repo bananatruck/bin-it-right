@@ -42,6 +42,11 @@ export default defineConfig({
   define: { __DATASET_COMMIT__: JSON.stringify(datasetCommit) },
   build: {
     rolldownOptions: {
+      // Two pages: the landing page at the site's root, and the app at app/.
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        app: fileURLToPath(new URL('./app/index.html', import.meta.url)),
+      },
       output: {
         // Vendor code changes less often than the app and the rules data, so it caches separately.
         codeSplitting: {
@@ -49,6 +54,8 @@ export default defineConfig({
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'motion', test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/ },
             { name: 'vendor', test: /node_modules[\\/]/ },
+            // The app's code that both pages use: components, matcher, rules, strings, styles and fonts.
+            { name: 'shared', test: /src[\\/](components|data|engine|i18n|lib|styles)[\\/]|src[\\/](fonts\.ts|index\.css)$/ },
           ],
         },
       },

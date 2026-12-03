@@ -101,3 +101,12 @@ SOFTWARE.
 Used in `src/components/ui/placeholders-and-vanish-input.tsx`, from https://ui.aceternity.com (author Manu Arora, as listed in the component's registry entry).
 The registry entry declares no license.
 The Aceternity License at https://ui.aceternity.com/licence (read 2026-11-18) permits using an item in end products such as websites, modifying it, and distributing end products, and forbids selling, reselling or distributing the item itself on any marketplace.
+
+## Fonts
+
+Space Grotesk, DM Sans and JetBrains Mono are bundled from the `@fontsource/space-grotesk`, `@fontsource/dm-sans` and `@fontsource/jetbrains-mono` packages (Latin subset, only the weights `src/fonts.ts` imports).
+All three are licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), whose full text ships in each package's LICENSE file.
+
+- Space Grotesk: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk).
+- DM Sans: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts).
+- JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono).

@@ -26,8 +26,15 @@ function browserFixture() {
   })
   const page = {
     on: vi.fn(), goto: vi.fn().mockResolvedValue(undefined),
-    locator: () => ({ fill: vi.fn(), press: vi.fn(), waitFor: vi.fn() }),
-    getByRole: () => ({ innerText, click: vi.fn() }),
+    locator: () => ({
+      fill: vi.fn(), press: vi.fn(), waitFor: vi.fn(),
+      count: vi.fn().mockResolvedValue(0), getAttribute: vi.fn().mockResolvedValue('typing'), innerText: vi.fn().mockResolvedValue(''),
+    }),
+    // The status line answers each search; every other role (the landing page's headline, its buttons and links) is a stand-in.
+    getByRole: (role: string) => (role === 'status'
+      ? { innerText, click: vi.fn() }
+      : { innerText: vi.fn().mockResolvedValue('Know which Long Beach cart it goes in, and why'), click: vi.fn(), waitFor: vi.fn(), first() { return this } }),
+    url: () => 'http://localhost/bin-it-right/app/',
     waitForTimeout: vi.fn().mockResolvedValue(undefined), evaluate,
     reload: vi.fn(),
   }

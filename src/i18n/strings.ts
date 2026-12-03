@@ -6,6 +6,7 @@ export type Locale = 'en' | 'es'
 export interface UiStrings {
   appName: string
   cityChip: string
+  sampleNote: (count: number, date: string) => string
   skipToContent: string
   heroLead: string
   heroRotatingItems: string[]
@@ -85,6 +86,7 @@ export const strings: Record<Locale, UiStrings> = {
   en: {
     appName: 'Bin It Right',
     cityChip: 'Long Beach, City-serviced carts',
+    sampleNote: (count, date) => `Bundled sample of the City's rules: ${count} rules, saved ${date}.`,
     skipToContent: 'Skip to the search',
     heroLead: 'Where does this go?',
     heroRotatingItems: ['pizza box', 'AA batteries', 'glass jar', 'plastic bag', 'coffee grounds', 'old couch'],
@@ -206,6 +208,7 @@ export const strings: Record<Locale, UiStrings> = {
   es: {
     appName: 'Bin It Right',
     cityChip: 'Long Beach, recolección municipal',
+    sampleNote: (count, date) => `Muestra incluida de las reglas de la Ciudad: ${count} reglas, guardadas el ${date}.`,
     skipToContent: 'Ir a la búsqueda',
     heroLead: '¿Dónde va esto?',
     heroRotatingItems: ['caja de pizza', 'pilas alcalinas', 'frasco de vidrio', 'bolsa de plástico', 'borra de café', 'sillón viejo'],

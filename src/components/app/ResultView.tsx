@@ -9,6 +9,7 @@ import { CITY_SERVICE_DESTINATIONS, DESTINATION_STYLE, panelClass } from '@/lib/
 import { formatScore } from '@/lib/format'
 import { destinationLabel, labelLang, quotesForLocale, ruleLabel, withoutRepeats } from '@/lib/labels'
 import { QuoteList } from './QuoteList'
+import { useResultId } from './resultIds'
 
 interface ResultViewProps {
   result: SearchResult
@@ -24,19 +25,20 @@ export function ResultView({ result, onPick }: ResultViewProps) {
 // The verdict: a full-width panel in the cart's colour, the destination in large type,
 // and inside the panel the one City rule that put the item there.
 function DestinationSlab({ destination, rule }: { destination: Destination; rule: Rule }) {
+  const id = useResultId()
   const { locale, t } = useStrings()
   const style = DESTINATION_STYLE[destination.id]
   const Icon = style.icon
   return (
     <div className={panelClass('slab', style)} style={{ backgroundColor: style.slab, color: style.ink }}>
-      <h2 id="answer-destination" className="slab__heading">
+      <h2 id={id('answer-destination')} className="slab__heading">
         <span className="slab__eyebrow">{t.answerLabel}</span>{' '}
         <span className="slab__title">
           <Icon aria-hidden="true" className="slab__icon" strokeWidth={2.25} />
           <BlurText text={destinationLabel(destination, locale)} lang={labelLang(destination.label, locale)} className="slab__words" />
         </span>
       </h2>
-      <h3 id="answer-item" className="slab__reason" lang={labelLang(rule.label, locale)}>
+      <h3 id={id('answer-item')} className="slab__reason" lang={labelLang(rule.label, locale)}>
         {ruleLabel(rule, locale)}
       </h3>
     </div>
@@ -44,27 +46,28 @@ function DestinationSlab({ destination, rule }: { destination: Destination; rule
 }
 
 function AnswerCard({ rule, destination, explanation }: { rule: Rule; destination: Destination; explanation: Explanation }) {
+  const id = useResultId()
   const { locale, t } = useStrings()
   const evidence = quotesForLocale(rule.evidence, locale)
   const tips = quotesForLocale(rule.tips, locale)
   const action = quotesForLocale(withoutRepeats(destination.action, [...rule.evidence, ...rule.tips]), locale)
   return (
-    <article className="result" aria-labelledby="answer-destination answer-item">
+    <article className="result" aria-labelledby={`${id('answer-destination')} ${id('answer-item')}`}>
       <DestinationSlab destination={destination} rule={rule} />
       <div className="result__body">
-        <section aria-labelledby="answer-quote">
-          <h4 id="answer-quote" className="result__heading">{t.quoteIntro}</h4>
+        <section aria-labelledby={id('answer-quote')}>
+          <h4 id={id('answer-quote')} className="result__heading">{t.quoteIntro}</h4>
           {evidence.englishOnly && <p className="note">{t.englishOnlyNote}</p>}
           <QuoteList quotes={evidence.quotes} />
         </section>
         {tips.quotes.length > 0 && (
-          <section aria-labelledby="answer-tips">
-            <h4 id="answer-tips" className="result__heading">{t.tipsLabel}</h4>
+          <section aria-labelledby={id('answer-tips')}>
+            <h4 id={id('answer-tips')} className="result__heading">{t.tipsLabel}</h4>
             <QuoteList quotes={tips.quotes} variant="plain" />
           </section>
         )}
-        <section aria-labelledby="answer-howto">
-          <h4 id="answer-howto" className="result__heading">{t.howToLabel}</h4>
+        <section aria-labelledby={id('answer-howto')}>
+          <h4 id={id('answer-howto')} className="result__heading">{t.howToLabel}</h4>
           <QuoteList quotes={action.quotes} variant="plain" />
           {destination.links.length > 0 && (
             <ul className="link-row" role="list">
@@ -87,11 +90,12 @@ function AnswerCard({ rule, destination, explanation }: { rule: Rule; destinatio
 }
 
 function SuggestionsCard({ result, onPick }: { result: Extract<SearchResult, { kind: 'suggestions' }>; onPick: (term: string) => void }) {
+  const id = useResultId()
   const { locale, t } = useStrings()
   return (
-    <article className="result result--plain" aria-labelledby="suggest-title">
+    <article className="result result--plain" aria-labelledby={id('suggest-title')}>
       <div className="result__body">
-        <h2 id="suggest-title" className="result__item">{t.noExactTitle(result.explanation.query)}</h2>
+        <h2 id={id('suggest-title')} className="result__item">{t.noExactTitle(result.explanation.query)}</h2>
         <p className="lede">{t.didYouMean}</p>
         <ul className="suggestions" role="list">
           {result.suggestions.map((suggestion) => {
@@ -121,12 +125,13 @@ function SuggestionsCard({ result, onPick }: { result: Extract<SearchResult, { k
 }
 
 function NoRuleCard({ explanation }: { explanation: Explanation }) {
+  const id = useResultId()
   const { t } = useStrings()
   const empty = explanation.normalized === ''
   return (
-    <article className="result" aria-labelledby="none-title">
+    <article className="result" aria-labelledby={id('none-title')}>
       <div className="slab slab--outlined slab--uncertain">
-        <h2 className="slab__title" id="none-title">{empty ? t.emptyQueryTitle : t.noRuleTitle}</h2>
+        <h2 className="slab__title" id={id('none-title')}>{empty ? t.emptyQueryTitle : t.noRuleTitle}</h2>
       </div>
       <div className="result__body">
         {!empty && <p className="lede">{t.noRuleBody(explanation.query)}</p>}
@@ -148,6 +153,7 @@ function HaulerNote() {
 }
 
 function ContactBlock({ query }: { query: string }) {
+  const id = useResultId()
   const { t } = useStrings()
   // "Copied" shows only while the text on the clipboard is the report on screen, so a language
   // switch or a late clipboard reply cannot confirm a different report. Only the latest copy
@@ -171,8 +177,8 @@ function ContactBlock({ query }: { query: string }) {
     if (attempt === latestCopy.current) setCopyResult({ kind, text })
   }
   return (
-    <section className="contact" aria-labelledby="contact-title">
-      <h3 id="contact-title" className="result__heading">{t.contactTitle}</h3>
+    <section className="contact" aria-labelledby={id('contact-title')}>
+      <h3 id={id('contact-title')} className="result__heading">{t.contactTitle}</h3>
       <ul className="link-row" role="list">
         <li>
           <a className="button button--solid" href={mailto}>
