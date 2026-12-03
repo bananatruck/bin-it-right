@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { dataset } from '@/data'
 import type { Quote } from '@/data/schema'
 import { useStrings } from '@/i18n/useLocale'
-import { pacificDate, quotedDates } from '@/lib/dates'
+import { hasPassedDate, pacificDate } from '@/lib/dates'
 import { formatFetchedDate } from '@/lib/format'
 import { groupQuotes } from '@/lib/labels'
 
@@ -17,6 +17,7 @@ interface QuoteListProps {
 // Quotes from one page are shown as one excerpt; "[…]" marks City text left out between them.
 // A quote is kept word for word even when a date in it has passed (the City's "Upcoming Dates"
 // lists can say upcoming for a past date), so a note under it says that the date has passed.
+// A period counts as passed only after its last day.
 export function QuoteList({ quotes, variant = 'evidence' }: QuoteListProps) {
   const { locale, t } = useStrings()
   const today = pacificDate(new Date())
@@ -25,7 +26,7 @@ export function QuoteList({ quotes, variant = 'evidence' }: QuoteListProps) {
       {groupQuotes(quotes).map((group, index) => {
         const source = sourcesById.get(group.sourceId)
         if (source === undefined) return null
-        const hasPastDate = group.texts.some((text) => quotedDates(text).some((date) => date.iso < today))
+        const hasPastDate = group.texts.some((text) => hasPassedDate(text, today))
         return (
           <li key={`${group.sourceId}-${String(index)}`}>
             <figure className={variant === 'evidence' ? 'quote quote--evidence' : 'quote'}>

@@ -45,6 +45,15 @@ describe('searching parts of terms in the real dataset', () => {
     },
   )
 
+  // The City's heading for cooking oil is the bare word "Oil", but motor oil has its own rule and
+  // drop-off. The Spanish "aceite" already asks; the English word must ask too.
+  it.each(['oil', 'Oil', 'oils'])('asks which oil is meant for %j instead of answering cooking oil', (query) => {
+    const result = matcher.search(query)
+    expect(result.kind).toBe('suggestions')
+    if (result.kind !== 'suggestions') throw new Error('Expected suggestions')
+    expect(result.suggestions.map(({ rule }) => rule.id)).toEqual(expect.arrayContaining(['cooking-oil-grease', 'used-motor-oil-filters']))
+  })
+
   it.each(['aluminum foil', 'xyzzy', ''])('returns none for %j', (query) => {
     expect(matcher.search(query).kind).toBe('none')
   })

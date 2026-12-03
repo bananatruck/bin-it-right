@@ -89,6 +89,21 @@ describe('screen-reader and edge behaviour', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Where it goes Household hazardous waste drop-off/ })).toBeInTheDocument()
   })
 
+  // A live region speaks only when its text changes, so two searches in a row with the same kind of
+  // outcome must not leave the status line word for word the same.
+  it.each([
+    ['two items with no rule', 'aluminum foil', 'duracell'],
+    ['two words with two suggestions each', 'battery', 'bottle'],
+  ])('announces each of %s', async (_, first, second) => {
+    const user = renderApp()
+    const box = screen.getByRole('textbox', { name: 'What are you throwing away?' })
+    await user.type(box, `${first}{Enter}`)
+    const before = screen.getByRole('status').textContent
+    expect(before).toContain(first)
+    await user.type(box, `${second}{Enter}`)
+    expect(screen.getByRole('status').textContent).toContain(second)
+  })
+
   it('shows the "type an item" card for a blank query instead of keeping the old answer', async () => {
     const user = renderApp()
     await user.click(screen.getByRole('button', { name: 'Paint' }))

@@ -14,6 +14,18 @@ export function quotedDates(text: string): Array<{ text: string; iso: string }> 
   })
 }
 
+// True when a quoted date is before today. A period written "Dec. 26, 2026 – Jan. 8, 2027" is
+// still running until its last day, so only its end date counts.
+export function hasPassedDate(text: string, today: string): boolean {
+  const matches = [...text.matchAll(pattern)]
+  return matches.some((match, i) => {
+    const next = matches[i + 1]
+    const end = match.index + match[0].length
+    if (next !== undefined && /^\s*[-–—]\s*$/u.test(text.slice(end, next.index))) return false
+    return quotedDates(match[0]).some((date) => date.iso < today)
+  })
+}
+
 // The ISO date of an instant in Long Beach, the time zone the app shows dates in.
 export function pacificDate(instant: Date): string {
   return instant.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })
