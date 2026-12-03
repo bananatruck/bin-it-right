@@ -8,8 +8,8 @@ import { main } from './smoke.ts'
 
 const statuses = [
   'Food-soiled paper (napkins, paper towels, pizza boxes): Green organics cart',
-  'No exact match. 2 suggestions.',
-  'No official rule found in this app',
+  'No exact match for "battery". 2 suggestions.',
+  'No official rule found in this app for "aluminum foil"',
   'Gasoline: Household hazardous waste drop-off',
   'Coffee grounds: Orgánicos',
 ]

@@ -21,8 +21,8 @@ async function ask(page: Page, query: string): Promise<string> {
 
 const expectations: Array<[string, string]> = [
   ['pizza box', 'Food-soiled paper (napkins, paper towels, pizza boxes): Green organics cart'],
-  ['battery', 'No exact match. 2 suggestions.'],
-  ['aluminum foil', 'No official rule found in this app'],
+  ['battery', 'No exact match for "battery". 2 suggestions.'],
+  ['aluminum foil', 'No official rule found in this app for "aluminum foil"'],
   ['gasoline', 'Gasoline: Household hazardous waste drop-off'],
 ]
 
