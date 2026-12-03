@@ -36,7 +36,7 @@ async function main(): Promise<void> {
       viewport: { width: shot.width, height: shot.height },
       deviceScaleFactor: 2,
       locale: shot.locale ?? 'en-US',
-      // Reduced motion renders the rotating headline and counters statically, so captures are stable.
+      // Reduced motion shows the answer without its reveal, so captures are stable.
       reducedMotion: 'reduce',
     })
     const page = await context.newPage()

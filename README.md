@@ -28,7 +28,7 @@ Generic "is this recyclable?" tools answer from general knowledge, which can con
 ## What it does
 
 - Answers "which bin?" for 63 items and categories, each one an official City of Long Beach rule.
-- Shows the destination as a large slab in the cart's colour, with an icon and a text label, so colour is never the only signal.
+- Shows the destination as a large panel with the City rule that matched inside it: filled in the cart's colour for the three carts, amber for hazardous drop-offs, outlined for other drop-offs and dashed where the City gives no place, always with an icon and a text label, so colour is never the only signal.
 - Quotes the City's wording exactly, with the page title, a link, and the date the page was saved.
 - Adds the City's own tips (such as "Lids On!" and "Flatten Boxes!") and how to use the destination (pickup forms, drop-off sites, hours).
 - Asks "Did you mean" for ambiguous or misspelled words, and never turns a close match into an answer on its own.
@@ -96,7 +96,8 @@ The engine is in `src/engine/`, with unit tests and tests against the real datas
 - Buttons and links are at least 48 CSS pixels tall (the language and browse source buttons also at least 48 wide); search text is 17 px.
 - Every destination has a text label and an icon as well as a colour; text contrast meets WCAG AA.
 - After a search, a one-line status ("item: destination") is announced and focus moves to the labelled answer region; the destination is part of the answer's heading.
-- The rotating headline word is hidden from screen readers, and under `prefers-reduced-motion` the headline, counters and answer reveal are static.
+- The destination is read once as a whole: its animated words are hidden from screen readers behind one text copy, and under `prefers-reduced-motion` the answer appears without any reveal.
+- The focus ring is the page's dark ink colour, never a cart colour.
 - The page language attribute follows the language switch, and each quote is marked with its own language.
 - Spanish interface text was translated with AI assistance and has not yet been reviewed by a native speaker; City rule text is never translated.
 
@@ -155,8 +156,8 @@ React 19, TypeScript, Vite, Tailwind CSS v4, Motion, Vitest and Testing Library,
 UI components, adapted to this design and to strict TypeScript:
 
 - Aceternity UI: Placeholders And Vanish Input (the search box).
-- Magic UI: Dot Pattern (background), Blur Fade (answer reveal), Number Ticker (counts).
-- React Bits: Rotating Text (headline).
+- Magic UI: Blur Fade (answer reveal).
+- React Bits: Blur Text (the destination words of each answer, played once per search). `src/components/RotatingText.tsx` (React Bits Rotating Text) and its test remain in the repository but the page no longer shows a rotating headline.
 - shadcn/ui Accordion, the component 21st.dev lists as "shadcn/accordion"; 21st.dev's own installer needs an account key, so it was installed from the shadcn/ui registry.
 
 Fonts: Overpass (inspired by US highway signage) for headings and Atkinson Hyperlegible (designed by the Braille Institute for legibility) for text, both bundled so the app works offline.
