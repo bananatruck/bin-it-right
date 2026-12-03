@@ -6,7 +6,9 @@ Which Long Beach cart does it go in?
 Bin It Right answers with the City of Long Beach's own published rule, quoted word for word, with a link to the City page it came from and the date that page was saved.
 When none of the City rules in the app match an item, it says so and gives you the City's email and phone number instead of guessing.
 
-**Live app:** https://bananatruck.github.io/bin-it-right/
+**Live site:** https://bananatruck.github.io/bin-it-right/ (press "Open the app", or go straight to the app at https://bananatruck.github.io/bin-it-right/app/)
+
+![Landing page: the headline "Know which Long Beach cart it goes in, and why" and, on a green painted panel, the app answering "pizza box" with "Green organics cart"](docs/screenshots/desktop-landing.png)
 
 Built for the Theme Track, "Rethinking Waste", of [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/).
 
@@ -97,7 +99,7 @@ The engine is in `src/engine/`, with unit tests and tests against the real datas
 - Every destination has a text label and an icon as well as a colour; text contrast meets WCAG AA.
 - After a search, a one-line status ("item: destination") is announced and focus moves to the labelled answer region; the destination is part of the answer's heading.
 - The destination is read once as a whole: its animated words are hidden from screen readers behind one text copy, and under `prefers-reduced-motion` the answer appears without any reveal.
-- The focus ring is the page's dark ink colour, never a cart colour.
+- The focus ring is the page's ink colour (dark on the light theme, light on the dark theme), never a cart colour and never the site's green accent.
 - The page language attribute follows the language switch, and each quote is marked with its own language.
 - Spanish interface text was translated with AI assistance and has not yet been reviewed by a native speaker; City rule text is never translated.
 
@@ -118,7 +120,7 @@ pnpm test           # engine, dataset provenance, UI, service worker and source 
 pnpm build && pnpm preview --port 4791 &
 pnpm screenshots    # headless Chromium screenshots into docs/screenshots/
 pnpm sources:fetch  # re-fetch every City page (needs network and pdftotext)
-pnpm smoke [url]    # quick searches, Spanish and offline in headless Chromium (live site by default)
+pnpm smoke [url]    # landing page walkthrough, pause and reduced motion, then quick searches, Spanish and offline in the app, in headless Chromium (live site by default)
 pnpm demo:record    # record the submission video (see docs/RECORDING.md)
 ```
 
@@ -142,6 +144,7 @@ If the City changes a page, the provenance tests then fail on any quote that no 
 src/data/        schema, sources manifest, rules, destinations, validator and dataset tests
 src/engine/      normalisation, similarity, matcher and their tests
 src/components/  app components and the third-party UI components
+src/landing/     the landing page at the site's root (the app itself is at app/)
 src/i18n/        English and Spanish interface text (no rule text)
 data/snapshots/  saved text of every City page, with URL, fetch time and hash
 scripts/         source fetcher, screenshots, smoke check, demo recorder, narration, Chromium finder
@@ -157,10 +160,21 @@ UI components, adapted to this design and to strict TypeScript:
 
 - Aceternity UI: Placeholders And Vanish Input (the search box).
 - Magic UI: Blur Fade (answer reveal).
-- React Bits: Blur Text (the destination words of each answer, played once per search). `src/components/RotatingText.tsx` (React Bits Rotating Text) and its test remain in the repository but the page no longer shows a rotating headline.
+- React Bits: Blur Text (the destination words of each answer, played once per search, and once per loop in the landing page's walkthrough). `src/components/RotatingText.tsx` (React Bits Rotating Text) and its test remain in the repository but the page no longer shows a rotating headline.
 - shadcn/ui Accordion, the component 21st.dev lists as "shadcn/accordion"; 21st.dev's own installer needs an account key, so it was installed from the shadcn/ui registry.
 
-Fonts: Overpass (inspired by US highway signage) for headings and Atkinson Hyperlegible (designed by the Braille Institute for legibility) for text, both bundled so the app works offline.
+## The site
+
+The site has two pages.
+The landing page at the root says what the app is for, and its hero runs the real app: the same search, matcher and answer components on the same bundled rules, typing the pizza box sample on a loop.
+It is not a recording; a "Pause the walkthrough" button stops it, and under `prefers-reduced-motion` it is a still of the answered sample.
+Every view of the app on the landing page says that the rules are a bundled sample of the City of Long Beach's rules and the day they were saved, and every number on it is counted from the dataset when the site is built.
+The app is at `app/`, a second page of the same Vite build, and the service worker keeps both pages working offline.
+
+The look follows a shared house style: warm neutrals, a light and a dark theme that follow the device setting, and one accent, green `#2fbf71`, with near-black text on it (7.7:1).
+The accent is never used for text on the page background, never for focus rings, and never for a cart: the cart colours (blue `#1D5FD1`, green `#2F7D3A`, grey `#4A5560`, amber `#F2A900` for hazardous drop-offs) are content, and each always appears with the cart's or drop-off's name in words.
+
+Fonts: Space Grotesk for headings, DM Sans for text and JetBrains Mono for hashes and matched terms, all three bundled from `@fontsource` packages (Latin subset, which covers Spanish, and only the weights the pages use) so the site works offline.
 
 ## How it was built
 

@@ -1,8 +1,8 @@
 # Demo video script
 
 The rules ask for "A demo video, [2 to 3] minutes max, showing the project working", uploaded to YouTube or Vimeo and linked.
-`scripts/record-demo.ts` records the live site, https://bananatruck.github.io/bin-it-right/, by default; see `docs/RECORDING.md`.
-The recording uploaded on 2026-12-01 was not made from the live site: it was made from a local production build of this branch.
+`scripts/record-demo.ts` records the live app, https://bananatruck.github.io/bin-it-right/app/, by default; see `docs/RECORDING.md`.
+The recording uploaded on 2026-12-01 was not made from the live site: it was made from a local production build of this branch, before the landing page and the current look, so it shows the app at the site's root in its earlier design.
 It runs 2 minutes 38 seconds to 2 minutes 55 seconds depending on the machine (2:55 in the recording of 2026-12-01, 20:20 PST, which used the 63-rule dataset), at 1920 by 1080, with English captions and no voice, music or third-party branding.
 The captions describe what is on screen; nothing is presented as anyone speaking.
 For a narrated version, read the same lines over the uncaptioned file, using the exact times in `submission/video/timed-script.md`.

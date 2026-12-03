@@ -4,7 +4,7 @@
 //   submission/video/bin-it-right-demo.srt             the captions, timed to the footage
 //   submission/video/timed-script.md                   the captions as a timed script to read over the footage
 //
-// Usage: pnpm demo:record [url]     (default: the live site)
+// Usage: pnpm demo:record [url]     (the app's address; default: the live app at app/)
 // Needs:
 //   - ffmpeg on PATH with the libx264 encoder and the subtitles (libass), drawtext and pad filters;
 //     the script checks these before it starts a browser;
@@ -24,7 +24,7 @@ import rules from '../src/data/rules.json' with { type: 'json' }
 import savedSources from '../src/data/sources.json' with { type: 'json' }
 import { findChromium } from './find-chromium.ts'
 
-const url = process.argv[2] ?? 'https://bananatruck.github.io/bin-it-right/'
+const url = process.argv[2] ?? 'https://bananatruck.github.io/bin-it-right/app/'
 const outDir = join(import.meta.dirname, '..', 'submission', 'video')
 const rawDir = join(outDir, 'raw')
 const WIDTH = 1920

@@ -254,13 +254,13 @@ export function PlaceholdersAndVanishInput({
   return (
     <form
       className={cn(
-        "search-field w-full relative bg-white h-15 rounded-[6px] overflow-hidden border-2 border-[var(--ink)] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-[var(--focus)]"
+        "search-field w-full relative bg-[var(--paper)] h-15 rounded-full overflow-hidden border border-[var(--line-strong)] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-[var(--focus)]"
       )}
       onSubmit={handleSubmit}
     >
       <canvas
         className={cn(
-          "absolute pointer-events-none text-base transform scale-50 top-[20%] left-2 origin-top-left filter invert pr-20",
+          "absolute pointer-events-none text-base transform scale-50 top-[20%] left-2 origin-top-left filter invert dark:invert-0 pr-20",
           !animating ? "opacity-0" : "opacity-100"
         )}
         ref={canvasRef}
@@ -282,7 +282,7 @@ export function PlaceholdersAndVanishInput({
         value={value}
         type="text"
         className={cn(
-          "w-full relative text-[1.125rem] z-50 border-none bg-transparent text-[var(--ink)] h-full focus:outline-none focus:ring-0 pl-4 pr-28",
+          "w-full relative text-[1.125rem] z-50 border-none bg-transparent text-[var(--ink)] h-full focus:outline-none focus:ring-0 pl-5 pr-32",
           animating && "text-transparent dark:text-transparent"
         )}
       />
@@ -291,7 +291,7 @@ export function PlaceholdersAndVanishInput({
         aria-label={submitLabel}
         disabled={!value}
         type="submit"
-        className="search-field__submit absolute right-0 top-0 z-50 h-full min-h-[48px] min-w-[48px] px-5 flex items-center justify-center"
+        className="search-field__submit absolute right-1.5 top-1.5 bottom-1.5 z-50 min-h-[48px] min-w-[48px] px-6 rounded-full flex items-center justify-center"
       >
         {submitLabel}
       </button>
@@ -299,7 +299,7 @@ export function PlaceholdersAndVanishInput({
       <div aria-hidden="true" className="absolute inset-0 flex items-center rounded-full pointer-events-none">
         {shouldReduceMotion ? (
           !value && (
-            <p className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-4 text-left w-[calc(100%-7rem)] truncate">
+            <p className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-5 text-left w-[calc(100%-8rem)] truncate">
               {placeholders[currentPlaceholder] ?? ""}
             </p>
           )
@@ -324,7 +324,7 @@ export function PlaceholdersAndVanishInput({
                   duration: 0.3,
                   ease: "linear",
                 }}
-                className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-4 text-left w-[calc(100%-7rem)] truncate"
+                className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-5 text-left w-[calc(100%-8rem)] truncate"
               >
                 {placeholders[currentPlaceholder] ?? ""}
               </motion.p>

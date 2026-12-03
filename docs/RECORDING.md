@@ -6,8 +6,8 @@ The submission video is recorded from the live site by a script, so it can be re
 
 ```sh
 pnpm install
-pnpm demo:record                     # records https://bananatruck.github.io/bin-it-right/
-pnpm demo:record http://localhost:4791/bin-it-right/   # or any other build
+pnpm demo:record                     # records the live app, https://bananatruck.github.io/bin-it-right/app/
+pnpm demo:record http://localhost:4791/bin-it-right/app/   # or the app of any other build
 ```
 
 It needs:

@@ -1,0 +1,55 @@
+/* House tokens shared by the landing page and the app. The neutrals are the family's; the accent is
+   this site's green. The accent is theme only: cart colours are content and live in
+   src/lib/destinationStyle.ts, always next to the cart's name in words. */
+
+:root {
+  color-scheme: light dark;
+  --canvas: #efebe4;
+  --surface: #f7f5f0;
+  --subtle: #e5e0d7;
+  --ink: #151413;
+  --ink-2: #45413c;
+  --ink-3: #625d56;
+  --line: #d9d3c8;
+  --line-strong: #c3bcb0;
+  /* #2fbf71 with ink text is 7.7:1. It is never used for text on the canvas (2.0:1). */
+  --accent: #2fbf71;
+  --on-accent: #151413;
+  --accent-ink: #0e6b3b;
+  --accent-soft: #dcf5e6;
+  --accent-deep: #1f8f52;
+  --positive: #146c35;
+  --negative: #b91c1c;
+  --warning: #92400e;
+  /* Focus is the ink colour, never green, so a ring is never read as "green cart". */
+  --focus: var(--ink);
+  --window-shadow: 0 24px 64px rgb(0 0 0 / 35%);
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --tap: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0e0d0c;
+    --surface: #171614;
+    --subtle: #211f1c;
+    --ink: #ede9e2;
+    --ink-2: #b8b1a6;
+    --ink-3: #9a9389;
+    --line: #2d2a26;
+    --line-strong: #3e3a35;
+    --accent: #2fbf71;
+    --on-accent: #151413;
+    --accent-ink: #5fd897;
+    --accent-soft: #0b2a1a;
+    --accent-deep: #8fe6b6;
+    --window-shadow: 0 24px 64px rgb(0 0 0 / 55%);
+  }
+}

@@ -10,9 +10,9 @@ import { dataset } from '@/data'
 import { createMatcher, type SearchResult } from '@/engine'
 import { useStrings } from '@/i18n/useLocale'
 import { announcement, termLang } from '@/lib/labels'
+import { termCount } from '@/lib/sample'
 
 const matcher = createMatcher(dataset)
-const termCount = dataset.rules.reduce((total, rule) => total + rule.terms.length + rule.termsEs.length, 0)
 
 export default function App() {
   const { locale, t } = useStrings()
