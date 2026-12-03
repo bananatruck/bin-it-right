@@ -11,7 +11,7 @@ When none of the City rules in the app match an item, it says so and gives you t
 Built for the Theme Track, "Rethinking Waste", of [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/).
 
 <p>
-  <img src="docs/screenshots/phone-answer-pizza-box.png" alt="Phone screen: 'Pizza box' answered with a green slab reading 'Green organics cart' and the City's rule quoted below it" width="260">
+  <img src="docs/screenshots/phone-answer-pizza-box.png" alt="Phone screen: 'Pizza box' answered with a green panel reading 'Green organics cart' and the City's rule quoted below it" width="260">
   <img src="docs/screenshots/phone-did-you-mean-battery.png" alt="Phone screen: 'battery' gives two choices, household batteries and lithium batteries, instead of a guess" width="260">
   <img src="docs/screenshots/phone-no-rule.png" alt="Phone screen: 'aluminum foil' shows 'No official rule found in this app' with the City's email and phone" width="260">
 </p>

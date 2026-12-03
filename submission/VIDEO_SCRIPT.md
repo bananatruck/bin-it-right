@@ -13,14 +13,14 @@ Times are from the recording of 2026-12-01 and shift by several seconds between 
 
 ### 0:00 to 0:11, what it is
 
-On screen: the home page with its rotating headline.
+On screen: the home page.
 
 - "Bin It Right answers one question for Long Beach residents: which cart or drop-off does this go in?"
 - "Every answer quotes the City of Long Beach's own published sorting rules."
 
 ### 0:11 to 0:43, an answer with its proof
 
-On screen: "pizza box" is typed; the green slab reads "Green organics cart"; the quotes, a source link and the private-hauler note are shown.
+On screen: "pizza box" is typed; the green panel reads "Green organics cart"; the quotes, a source link and the private-hauler note are shown.
 
 - "Search: pizza box."
 - "Answer: the green organics cart."
@@ -30,7 +30,7 @@ On screen: "pizza box" is typed; the green slab reads "Green organics cart"; the
 
 ### 0:43 to 1:04, a word with two meanings
 
-On screen: "battery" is typed; "Did you mean" offers household and lithium batteries; the lithium answer opens on an amber slab.
+On screen: "battery" is typed; "Did you mean" offers household and lithium batteries; the lithium answer opens on an amber panel.
 
 - "Some words could mean more than one thing."
 - "So the app asks which one, instead of guessing."
