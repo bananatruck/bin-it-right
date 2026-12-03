@@ -20,11 +20,16 @@ import {
 import type { DestinationId } from '@/data/schema'
 
 // Colour is never the only signal: every destination also has a text label and an icon.
-// `slab` is the background of the answer slab; `ink` is the text colour on it (both pass WCAG AA).
+// Colour carries one meaning on this page. A filled panel is a cart at the kerb (blue, green, trash grey)
+// or a hazardous drop-off (amber, every one of them on the City's Hazardous Waste 101 pages).
+// A white panel with a heavy outline means "take it somewhere"; a dashed outline means the City gives no place.
+// `slab` is the panel background and `ink` the text on it (all pass WCAG AA; white on green is 5.2:1).
 export interface DestinationStyle {
   slab: string
   ink: string
   icon: LucideIcon
+  // Outlined instead of filled: a drop-off or pickup elsewhere, not a cart and not a hazard.
+  outlined: boolean
   // Dashed outline for destinations where the City gives no place to take the item.
   uncertain: boolean
 }
@@ -40,31 +45,40 @@ export const CITY_SERVICE_DESTINATIONS: ReadonlySet<DestinationId> = new Set<Des
   'no-cart',
 ])
 
-const BLUE = '#1D5FD1'
-const GREEN = '#2F7D3A'
-const SLATE = '#4A5560'
-const AMBER = '#F2A900'
-const TEAL = '#0F766E'
-const PLUM = '#6D4C9F'
-const ROSE = '#B4235A'
-const INK = '#0E2A3B'
+const CART_BLUE = '#1D5FD1'
+const CART_GREEN = '#2F7D3A'
+const KERB_GREY = '#4A5560'
+const HAZARD_AMBER = '#F2A900'
+const ASPHALT = '#1B262C'
 const WHITE = '#FFFFFF'
 
+const cart = (slab: string, icon: LucideIcon): DestinationStyle => ({ slab, ink: WHITE, icon, outlined: false, uncertain: false })
+const hazard = (icon: LucideIcon): DestinationStyle => ({ slab: HAZARD_AMBER, ink: ASPHALT, icon, outlined: false, uncertain: false })
+const elsewhere = (icon: LucideIcon): DestinationStyle => ({ slab: WHITE, ink: ASPHALT, icon, outlined: true, uncertain: false })
+const unknown = (icon: LucideIcon): DestinationStyle => ({ slab: WHITE, ink: ASPHALT, icon, outlined: true, uncertain: true })
+
 export const DESTINATION_STYLE: Record<DestinationId, DestinationStyle> = {
-  'blue-cart': { slab: BLUE, ink: WHITE, icon: Recycle, uncertain: false },
-  'green-cart': { slab: GREEN, ink: WHITE, icon: Apple, uncertain: false },
-  'trash-cart': { slab: SLATE, ink: WHITE, icon: Trash2, uncertain: false },
-  'special-collection': { slab: PLUM, ink: WHITE, icon: Truck, uncertain: false },
-  'hazardous-dropoff': { slab: AMBER, ink: INK, icon: FlaskConical, uncertain: false },
-  'paintcare-dropoff': { slab: TEAL, ink: WHITE, icon: PaintBucket, uncertain: false },
-  'e-waste-dropoff': { slab: TEAL, ink: WHITE, icon: Cpu, uncertain: false },
-  'battery-dropoff': { slab: AMBER, ink: INK, icon: BatteryCharging, uncertain: false },
-  'bulb-dropoff': { slab: AMBER, ink: INK, icon: Lightbulb, uncertain: false },
-  'medical-dropoff': { slab: ROSE, ink: WHITE, icon: Pill, uncertain: false },
-  'used-oil': { slab: AMBER, ink: INK, icon: Droplets, uncertain: false },
-  'mattress-dropoff': { slab: TEAL, ink: WHITE, icon: BedDouble, uncertain: false },
-  treecycling: { slab: GREEN, ink: WHITE, icon: TreePine, uncertain: false },
-  donate: { slab: TEAL, ink: WHITE, icon: HandHeart, uncertain: false },
-  'no-cart': { slab: WHITE, ink: INK, icon: Ban, uncertain: true },
-  'ask-the-city': { slab: WHITE, ink: INK, icon: CircleHelp, uncertain: true },
+  'blue-cart': cart(CART_BLUE, Recycle),
+  'green-cart': cart(CART_GREEN, Apple),
+  'trash-cart': cart(KERB_GREY, Trash2),
+  'special-collection': elsewhere(Truck),
+  'hazardous-dropoff': hazard(FlaskConical),
+  'paintcare-dropoff': hazard(PaintBucket),
+  'e-waste-dropoff': hazard(Cpu),
+  'battery-dropoff': hazard(BatteryCharging),
+  'bulb-dropoff': hazard(Lightbulb),
+  'medical-dropoff': hazard(Pill),
+  'used-oil': hazard(Droplets),
+  'mattress-dropoff': elsewhere(BedDouble),
+  treecycling: elsewhere(TreePine),
+  donate: elsewhere(HandHeart),
+  'no-cart': unknown(Ban),
+  'ask-the-city': unknown(CircleHelp),
+}
+
+// Class names for a panel or swatch of this destination: `base`, plus `base--outlined` or `base--uncertain`.
+export function panelClass(base: string, style: DestinationStyle): string {
+  if (style.uncertain) return `${base} ${base}--outlined ${base}--uncertain`
+  if (style.outlined) return `${base} ${base}--outlined`
+  return base
 }

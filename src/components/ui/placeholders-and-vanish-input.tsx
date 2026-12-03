@@ -254,14 +254,13 @@ export function PlaceholdersAndVanishInput({
   return (
     <form
       className={cn(
-        "w-full relative bg-white h-14 rounded-full overflow-hidden border-[1.5px] border-[#0e2a3b] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-[#1d5fd1] transition duration-200",
-        value && "bg-gray-50"
+        "search-field w-full relative bg-white h-15 rounded-[6px] overflow-hidden border-2 border-[var(--ink)] focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-[var(--focus)]"
       )}
       onSubmit={handleSubmit}
     >
       <canvas
         className={cn(
-          "absolute pointer-events-none text-base transform scale-50 top-[20%] left-4 origin-top-left filter invert dark:invert-0 pr-20",
+          "absolute pointer-events-none text-base transform scale-50 top-[20%] left-2 origin-top-left filter invert pr-20",
           !animating ? "opacity-0" : "opacity-100"
         )}
         ref={canvasRef}
@@ -283,7 +282,7 @@ export function PlaceholdersAndVanishInput({
         value={value}
         type="text"
         className={cn(
-          "w-full relative text-[1.0625rem] z-50 border-none dark:text-white bg-transparent text-black h-full rounded-full focus:outline-none focus:ring-0 pl-6 pr-20",
+          "w-full relative text-[1.125rem] z-50 border-none bg-transparent text-[var(--ink)] h-full focus:outline-none focus:ring-0 pl-4 pr-28",
           animating && "text-transparent dark:text-transparent"
         )}
       />
@@ -292,44 +291,15 @@ export function PlaceholdersAndVanishInput({
         aria-label={submitLabel}
         disabled={!value}
         type="submit"
-        className="absolute right-0 top-1/2 z-50 -translate-y-1/2 h-12 w-12 min-h-[48px] min-w-[48px] rounded-full disabled:bg-gray-100 bg-black dark:bg-zinc-900 dark:disabled:bg-zinc-800 transition duration-200 flex items-center justify-center"
+        className="search-field__submit absolute right-0 top-0 z-50 h-full min-h-[48px] min-w-[48px] px-5 flex items-center justify-center"
       >
-        <motion.svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-gray-300 h-4 w-4"
-        >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-          <motion.path
-            d="M5 12l14 0"
-            initial={{
-              strokeDasharray: "50%",
-              strokeDashoffset: "50%",
-            }}
-            animate={{
-              strokeDashoffset: value ? 0 : "50%",
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.3,
-              ease: "linear",
-            }}
-          />
-          <path d="M13 18l6 -6" />
-          <path d="M13 6l6 6" />
-        </motion.svg>
+        {submitLabel}
       </button>
 
       <div aria-hidden="true" className="absolute inset-0 flex items-center rounded-full pointer-events-none">
         {shouldReduceMotion ? (
           !value && (
-            <p className="dark:text-zinc-500 text-[1.0625rem] font-normal text-neutral-500 pl-6 text-left w-[calc(100%-2rem)] truncate">
+            <p className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-4 text-left w-[calc(100%-7rem)] truncate">
               {placeholders[currentPlaceholder] ?? ""}
             </p>
           )
@@ -354,7 +324,7 @@ export function PlaceholdersAndVanishInput({
                   duration: 0.3,
                   ease: "linear",
                 }}
-                className="dark:text-zinc-500 text-[1.0625rem] font-normal text-neutral-500 pl-6 text-left w-[calc(100%-2rem)] truncate"
+                className="text-[1.125rem] font-normal text-[var(--ink-2)] pl-4 text-left w-[calc(100%-7rem)] truncate"
               >
                 {placeholders[currentPlaceholder] ?? ""}
               </motion.p>

@@ -1,4 +1,4 @@
-import { MapPin, Recycle } from 'lucide-react'
+import { Recycle } from 'lucide-react'
 import type { Locale } from '@/i18n/strings'
 import { useStrings } from '@/i18n/useLocale'
 
@@ -11,16 +11,11 @@ export function Header() {
   const { locale, setLocale, t } = useStrings()
   return (
     <header className="topbar">
-      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-        <a href="./" className="wordmark" aria-label={t.appName}>
-          <span className="wordmark__mark" aria-hidden="true"><Recycle className="size-5" /></span>
-          <span>{t.appName}</span>
-        </a>
-        <span className="city-chip">
-          <MapPin aria-hidden="true" className="size-4" />
-          {t.cityChip}
-        </span>
-      </div>
+      <a href="./" className="wordmark" aria-label={t.appName}>
+        <span className="wordmark__mark" aria-hidden="true"><Recycle className="size-5" /></span>
+        <span>{t.appName}</span>
+      </a>
+      <p className="city-line">{t.cityChip}</p>
       <div className="lang-toggle" role="group" aria-label={t.languageLabel}>
         {LOCALES.map((entry) => (
           <button
