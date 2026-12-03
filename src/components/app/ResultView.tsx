@@ -1,11 +1,11 @@
 import { Check, Copy, Mail, Phone } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { dataset } from '@/data'
 import type { Destination, Rule } from '@/data/schema'
 import type { Explanation, SearchResult } from '@/engine'
 import { useStrings } from '@/i18n/useLocale'
-import { CITY_SERVICE_DESTINATIONS, DESTINATION_STYLE } from '@/lib/destinationStyle'
+import BlurText from '@/components/BlurText'
+import { CITY_SERVICE_DESTINATIONS, DESTINATION_STYLE, panelClass } from '@/lib/destinationStyle'
 import { formatScore } from '@/lib/format'
 import { destinationLabel, labelLang, quotesForLocale, ruleLabel, withoutRepeats } from '@/lib/labels'
 import { QuoteList } from './QuoteList'
@@ -21,28 +21,25 @@ export function ResultView({ result, onPick }: ResultViewProps) {
   return <NoRuleCard explanation={result.explanation} />
 }
 
-function DestinationSlab({ destination }: { destination: Destination }) {
+// The verdict: a full-width panel in the cart's colour, the destination in large type,
+// and inside the panel the one City rule that put the item there.
+function DestinationSlab({ destination, rule }: { destination: Destination; rule: Rule }) {
   const { locale, t } = useStrings()
-  const reduceMotion = useReducedMotion()
   const style = DESTINATION_STYLE[destination.id]
   const Icon = style.icon
   return (
-    <motion.div
-      className={style.uncertain ? 'slab slab--uncertain' : 'slab'}
-      style={{ backgroundColor: style.slab, color: style.ink, transformOrigin: 'top' }}
-      initial={reduceMotion === true ? false : { scaleY: 0.2, opacity: 0 }}
-      animate={{ scaleY: 1, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-    >
-      <span className="slab__lid" aria-hidden="true" />
+    <div className={panelClass('slab', style)} style={{ backgroundColor: style.slab, color: style.ink }}>
       <h2 id="answer-destination" className="slab__heading">
         <span className="slab__eyebrow">{t.answerLabel}</span>{' '}
         <span className="slab__title">
           <Icon aria-hidden="true" className="slab__icon" strokeWidth={2.25} />
-          <span lang={labelLang(destination.label, locale)}>{destinationLabel(destination, locale)}</span>
+          <BlurText text={destinationLabel(destination, locale)} lang={labelLang(destination.label, locale)} className="slab__words" />
         </span>
       </h2>
-    </motion.div>
+      <h3 id="answer-item" className="slab__reason" lang={labelLang(rule.label, locale)}>
+        {ruleLabel(rule, locale)}
+      </h3>
+    </div>
   )
 }
 
@@ -53,11 +50,8 @@ function AnswerCard({ rule, destination, explanation }: { rule: Rule; destinatio
   const action = quotesForLocale(withoutRepeats(destination.action, [...rule.evidence, ...rule.tips]), locale)
   return (
     <article className="result" aria-labelledby="answer-destination answer-item">
-      <DestinationSlab destination={destination} />
+      <DestinationSlab destination={destination} rule={rule} />
       <div className="result__body">
-        <h3 id="answer-item" className="result__item" lang={labelLang(rule.label, locale)}>
-          {ruleLabel(rule, locale)}
-        </h3>
         <section aria-labelledby="answer-quote">
           <h4 id="answer-quote" className="result__heading">{t.quoteIntro}</h4>
           {evidence.englishOnly && <p className="note">{t.englishOnlyNote}</p>}
@@ -106,7 +100,7 @@ function SuggestionsCard({ result, onPick }: { result: Extract<SearchResult, { k
             return (
               <li key={suggestion.rule.id}>
                 <button type="button" className="suggestion" onClick={() => { onPick(suggestion.term) }}>
-                  <span className="suggestion__swatch" style={{ backgroundColor: style.slab, color: style.ink }} aria-hidden="true">
+                  <span className={panelClass('suggestion__swatch', style)} style={{ backgroundColor: style.slab, color: style.ink }} aria-hidden="true">
                     <Icon className="size-5" />
                   </span>
                   <span className="suggestion__text">
@@ -131,8 +125,7 @@ function NoRuleCard({ explanation }: { explanation: Explanation }) {
   const empty = explanation.normalized === ''
   return (
     <article className="result" aria-labelledby="none-title">
-      <div className="slab slab--uncertain" style={{ backgroundColor: '#FFFFFF', color: '#0E2A3B' }}>
-        <span className="slab__lid" aria-hidden="true" />
+      <div className="slab slab--outlined slab--uncertain">
         <h2 className="slab__title" id="none-title">{empty ? t.emptyQueryTitle : t.noRuleTitle}</h2>
       </div>
       <div className="result__body">

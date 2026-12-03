@@ -1,7 +1,7 @@
 import { ExternalLink, FileText } from 'lucide-react'
 import { dataset } from '@/data'
 import { useStrings } from '@/i18n/useLocale'
-import { DESTINATION_STYLE } from '@/lib/destinationStyle'
+import { DESTINATION_STYLE, panelClass } from '@/lib/destinationStyle'
 import { formatFetchedDate } from '@/lib/format'
 import { destinationLabel, labelLang, REPO_URL, ruleLabel, rulesByDestination } from '@/lib/labels'
 
@@ -25,7 +25,7 @@ export function BrowseRules({ onPick }: BrowseProps) {
           <details key={group.id} className="browse__group">
             <summary className="browse__summary">
               <span
-                className={style.uncertain ? 'browse__swatch browse__swatch--uncertain' : 'browse__swatch'}
+                className={panelClass('browse__swatch', style)}
                 style={{ backgroundColor: style.slab, color: style.ink }}
                 aria-hidden="true"
               >

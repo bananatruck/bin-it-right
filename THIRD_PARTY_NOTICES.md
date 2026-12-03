@@ -5,7 +5,8 @@ The license of each source, as published in its repository on 2026-11-18, follow
 
 ## React Bits
 
-Used in `src/components/RotatingText.tsx`, from https://reactbits.dev (repository https://github.com/DavidHDev/react-bits).
+Used in `src/components/BlurText.tsx` (Blur Text, adapted 2026-12-02) and `src/components/RotatingText.tsx` (Rotating Text, kept in the repository, not shown on the page), from https://reactbits.dev (repository https://github.com/DavidHDev/react-bits).
+The license below was read again from the repository's LICENSE.md on 2026-12-02 and is unchanged.
 
 ```text
 MIT + Commons Clause License Condition v1.0
@@ -41,7 +42,7 @@ SOFTWARE.
 
 ## Magic UI
 
-Used in `src/components/ui/blur-fade.tsx`, `dot-pattern.tsx` and `number-ticker.tsx`, from https://magicui.design (repository https://github.com/magicuidesign/magicui).
+Used in `src/components/ui/blur-fade.tsx`, from https://magicui.design (repository https://github.com/magicuidesign/magicui).
 
 ```text
 MIT License
