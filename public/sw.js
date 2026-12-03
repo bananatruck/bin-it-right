@@ -37,48 +37,54 @@ self.addEventListener('activate', (event) => {
 })
 
 const SCOPE_PATH = new URL(SCOPE).pathname
-const isAppPage = (url) => {
+// The site has two pages: the landing page at the root and the app at app/.
+// Each has its own saved copy, which is what a navigation gets when the network fails.
+const savedPageFor = (url) => {
   const path = new URL(url).pathname
-  return path === SCOPE_PATH || path === `${SCOPE_PATH}index.html`
+  if (path === `${SCOPE_PATH}app/` || path === `${SCOPE_PATH}app/index.html`) return './app/index.html'
+  if (path === SCOPE_PATH || path === `${SCOPE_PATH}index.html`) return './index.html'
+  return undefined
 }
+const offlinePageFor = (url) => (new URL(url).pathname.startsWith(`${SCOPE_PATH}app/`) ? './app/index.html' : './index.html')
 
 // Installation stages the complete shell and dependencies before activation deletes older releases.
 // A rejected addAll keeps the previous worker active and its complete cache untouched.
 // The page sends the files it has already loaded (page, scripts, styles, fonts), so the very first
 // visit is enough to work offline. Only files inside this app's scope are cached. addAll stores all
-// of them or none, and only then does the saved app page (./index.html) move to the new version,
-// so the offline shell never points at a script that is not cached.
+// of them or none, and only then does the saved copy of that page (./index.html or ./app/index.html)
+// move to the new version, so an offline page never points at a script that is not cached.
 self.addEventListener('message', (event) => {
   const data = event.data
   if (data === null || typeof data !== 'object' || data.type !== 'precache' || !Array.isArray(data.urls)) return
   // These are the copies the page has just loaded, so the default cache mode is right here:
   // fetching them again from the network could pair a newer page with the scripts of this one.
   const urls = data.urls.filter(inScope)
-  const page = urls.find(isAppPage)
+  const page = urls.find((url) => savedPageFor(url) !== undefined)
   event.waitUntil(
     caches.open(CACHE).then(async (cache) => {
       await cache.addAll(urls)
       if (page === undefined) return
       const saved = await cache.match(page, MATCH)
-      if (saved !== undefined) await cache.put('./index.html', saved)
+      if (saved !== undefined) await cache.put(savedPageFor(page), saved)
     }),
   )
 })
 
 // Network first for pages (so a new deploy shows up), cache first for hashed assets.
-// Pages are not stored here: the saved app page changes only through the precache message above.
+// Pages are not stored here: a saved page changes only through the precache message above.
 // Only successful asset responses are stored, so an error page is never cached.
 self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
   if (request.mode === 'navigate') {
+    const offlinePage = offlinePageFor(request.url)
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) return response
-          return caches.match('./index.html', MATCH).then((cached) => cached ?? response)
+          return caches.match(offlinePage, MATCH).then((cached) => cached ?? response)
         })
-        .catch(() => caches.match('./index.html', MATCH).then((cached) => cached ?? Response.error())),
+        .catch(() => caches.match(offlinePage, MATCH).then((cached) => cached ?? Response.error())),
     )
     return
   }

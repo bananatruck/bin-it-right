@@ -230,6 +230,35 @@ describe('service worker (round 2 review)', () => {
       expect(await (await cache.match('./index.html'))?.text()).toBe('new page')
     })
   })
+
+  // The site has two pages: the landing page at the root and the app at app/. Each keeps its own saved copy.
+  describe('two pages: the landing page and the app (design pass 2)', () => {
+    const landing = 'https://example.github.io/bin-it-right/'
+    const app = 'https://example.github.io/bin-it-right/app/'
+    const release = { version: 'two-pages', urls: ['./', './index.html', './app/index.html', './assets/index.js'] }
+    const byPath = (request: Request) => Promise.resolve(new Response(new URL(request.url).pathname.includes('/app/') ? 'app page' : 'landing page'))
+
+    it('opens the app offline after a first visit to the landing page only', async () => {
+      let online = true
+      const worker = loadWorker((request) => (online ? byPath(request) : Promise.reject(new Error('offline'))), release)
+      await worker.fire('install')
+      await worker.fire('message', { data: { type: 'precache', urls: [landing, 'https://example.github.io/bin-it-right/assets/index.js'] } })
+      online = false
+      expect(await (await worker.fire('fetch', { request: navigate(app) }))?.text()).toBe('app page')
+      expect(await (await worker.fire('fetch', { request: navigate(`${app}index.html`) }))?.text()).toBe('app page')
+      expect(await (await worker.fire('fetch', { request: navigate(landing) }))?.text()).toBe('landing page')
+    })
+
+    it('saves the app page under its own name, never over the landing page', async () => {
+      const worker = loadWorker(byPath, release)
+      await worker.fire('install')
+      await worker.fire('message', { data: { type: 'precache', urls: [app, 'https://example.github.io/bin-it-right/assets/index.js'] } })
+      const [name] = [...worker.stores.keys()]
+      const cache = await worker.open(name ?? '')
+      expect(await (await cache.match('./index.html'))?.text()).toBe('landing page')
+      expect(await (await cache.match('./app/index.html'))?.text()).toBe('app page')
+    })
+  })
 })
 
 // Activation deletes the previous release's cache while tabs of that release may still be open.
