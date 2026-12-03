@@ -22,8 +22,10 @@ import type { DestinationId } from '@/data/schema'
 // Colour is never the only signal: every destination also has a text label and an icon.
 // Colour carries one meaning on this page. A filled panel is a cart at the kerb (blue, green, trash grey)
 // or a hazardous drop-off (amber, every one of them on the City's Hazardous Waste 101 pages).
-// A white panel with a heavy outline means "take it somewhere"; a dashed outline means the City gives no place.
-// `slab` is the panel background and `ink` the text on it (all pass WCAG AA; white on green is 5.2:1).
+// A panel in the page's own surface colour with a heavy outline means "take it somewhere"; a dashed outline
+// means the City gives no place. Those two follow the light or dark theme; the filled panels keep their colours.
+// `slab` is the panel background and `ink` the text on it (all pass WCAG AA; white on green is 5.1:1).
+// None of these is the site's green accent (#2fbf71), which is theme only and never marks a cart.
 export interface DestinationStyle {
   slab: string
   ink: string
@@ -49,13 +51,15 @@ const CART_BLUE = '#1D5FD1'
 const CART_GREEN = '#2F7D3A'
 const KERB_GREY = '#4A5560'
 const HAZARD_AMBER = '#F2A900'
-const ASPHALT = '#1B262C'
+const ASPHALT = '#151413'
 const WHITE = '#FFFFFF'
+const SURFACE = 'var(--paper)'
+const PAGE_INK = 'var(--ink)'
 
 const cart = (slab: string, icon: LucideIcon): DestinationStyle => ({ slab, ink: WHITE, icon, outlined: false, uncertain: false })
 const hazard = (icon: LucideIcon): DestinationStyle => ({ slab: HAZARD_AMBER, ink: ASPHALT, icon, outlined: false, uncertain: false })
-const elsewhere = (icon: LucideIcon): DestinationStyle => ({ slab: WHITE, ink: ASPHALT, icon, outlined: true, uncertain: false })
-const unknown = (icon: LucideIcon): DestinationStyle => ({ slab: WHITE, ink: ASPHALT, icon, outlined: true, uncertain: true })
+const elsewhere = (icon: LucideIcon): DestinationStyle => ({ slab: SURFACE, ink: PAGE_INK, icon, outlined: true, uncertain: false })
+const unknown = (icon: LucideIcon): DestinationStyle => ({ slab: SURFACE, ink: PAGE_INK, icon, outlined: true, uncertain: true })
 
 export const DESTINATION_STYLE: Record<DestinationId, DestinationStyle> = {
   'blue-cart': cart(CART_BLUE, Recycle),

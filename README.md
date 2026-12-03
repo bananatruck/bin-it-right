@@ -97,7 +97,7 @@ The engine is in `src/engine/`, with unit tests and tests against the real datas
 - Every destination has a text label and an icon as well as a colour; text contrast meets WCAG AA.
 - After a search, a one-line status ("item: destination") is announced and focus moves to the labelled answer region; the destination is part of the answer's heading.
 - The destination is read once as a whole: its animated words are hidden from screen readers behind one text copy, and under `prefers-reduced-motion` the answer appears without any reveal.
-- The focus ring is the page's dark ink colour, never a cart colour.
+- The focus ring is the page's ink colour (dark on the light theme, light on the dark theme), never a cart colour and never the site's green accent.
 - The page language attribute follows the language switch, and each quote is marked with its own language.
 - Spanish interface text was translated with AI assistance and has not yet been reviewed by a native speaker; City rule text is never translated.
 
@@ -160,7 +160,7 @@ UI components, adapted to this design and to strict TypeScript:
 - React Bits: Blur Text (the destination words of each answer, played once per search). `src/components/RotatingText.tsx` (React Bits Rotating Text) and its test remain in the repository but the page no longer shows a rotating headline.
 - shadcn/ui Accordion, the component 21st.dev lists as "shadcn/accordion"; 21st.dev's own installer needs an account key, so it was installed from the shadcn/ui registry.
 
-Fonts: Overpass (inspired by US highway signage) for headings and Atkinson Hyperlegible (designed by the Braille Institute for legibility) for text, both bundled so the app works offline.
+Fonts: Space Grotesk for headings, DM Sans for text and JetBrains Mono for hashes and matched terms, all three bundled from `@fontsource` packages (Latin subset, which covers Spanish, and only the weights the pages use) so the site works offline.
 
 ## How it was built
 
