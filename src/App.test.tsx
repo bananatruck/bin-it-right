@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 import { LocaleProvider } from './i18n/LocaleProvider'
@@ -100,6 +100,9 @@ describe('screen-reader and edge behaviour', () => {
     await user.type(box, `${first}{Enter}`)
     const before = screen.getByRole('status').textContent
     expect(before).toContain(first)
+    // A search moves focus to the answer one animation frame later; wait for it, as a person would,
+    // or the next word's keystrokes race that move and land on the answer instead of the field.
+    await waitFor(() => { expect(answer()).toHaveFocus() })
     await user.type(box, `${second}{Enter}`)
     expect(screen.getByRole('status').textContent).toContain(second)
   })
