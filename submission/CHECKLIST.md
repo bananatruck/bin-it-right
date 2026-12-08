@@ -24,13 +24,14 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 2. A new demo video was recorded on 2026-12-01 at 20:20 PST by `pnpm demo:record` from a local production build of the 63-rule dataset: `bin-it-right-demo-captioned.mp4` (2:55, captions burned in, no voice) with `bin-it-right-demo.srt`.
    It was handed over outside the repository, because the video files are git-ignored.
    The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
+   The recording of 2026-12-01 predates the restyle and the landing page merged on 2026-12-03, so it shows the app's earlier look; re-record it if the video should match the live site.
    At 2:55 the new recording is close to the 3-minute limit; a recording on a less busy machine runs shorter.
    If the site changes before upload, or the file is not at hand, run `pnpm demo:record` again (see `docs/RECORDING.md`).
    Then watch it once.
    Optional: to narrate it yourself instead, read `submission/video/timed-script.md` over `bin-it-right-demo-nocaptions.mp4` and run `scripts/add-narration.sh your-voice.m4a`.
 3. Upload the video to YouTube (Public or Unlisted) or Vimeo (title, description and tags are under "YouTube upload" in `DEVPOST.md`), add `submission/video/bin-it-right-demo.srt` as the English subtitle track, and copy the link.
 4. Start a new project on Devpost and paste each field from `DEVPOST.md`.
-   Put the video link in the "Video demo link" field, replacing `https://youtu.be/jFwNLfNTOHM`.
+   Put the video link in the "Video demo link" field: `https://youtu.be/jFwNLfNTOHM`, or the link of a newer recording if one replaces it.
    If the form shows questions that `DEVPOST.md` does not cover, answer them plainly; the form could not be seen tonight without logging in.
 5. Upload the gallery images listed in `DEVPOST.md` from `docs/screenshots/`.
 6. Select the Theme Track, "Rethinking Waste", and paste the Theme Track paragraph.

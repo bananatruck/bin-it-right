@@ -2,7 +2,7 @@
 
 Every field below is drafted for the Arbiter Hacks V1 project form.
 The rules require a public code repository, a demo video of 2 to 3 minutes on YouTube or Vimeo, a written description (what it does, how you built it, what you'd do next), and, for the Theme Track, one paragraph stating the waste problem and how success would be measured.
-The video link is the literal placeholder https://youtu.be/jFwNLfNTOHM until the video is uploaded.
+The video link is https://youtu.be/jFwNLfNTOHM.
 The YouTube title, description and tags for the video are under "YouTube upload" below.
 
 ## Project name
@@ -97,6 +97,7 @@ https://youtu.be/jFwNLfNTOHM
 
 Upload `bin-it-right-demo-captioned.mp4` (2:55, 1920 by 1080, recorded on 2026-12-01 from a production build of the 63-rule dataset) with `bin-it-right-demo.srt` as its English subtitles.
 The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
+The recording of 2026-12-01 predates the restyle and the landing page merged on 2026-12-03, so it shows the app's earlier look, at the site's root rather than at `app/`; re-record it if the video should match the live site.
 
 ## YouTube upload
 
