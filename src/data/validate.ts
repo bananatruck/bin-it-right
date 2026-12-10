@@ -76,6 +76,13 @@ export function validateDataset(
     }
   }
 
+  // The email address and phone number the app links to must be in the City's own contact quotes.
+  const contactText = dataset.contact.evidence.map((quote) => normalizeForQuote(quote.text))
+  for (const field of ['email', 'phone'] as const) {
+    const value = normalizeForQuote(dataset.contact[field])
+    if (!contactText.some((text) => text.includes(value))) add(`contact.${field}`, `Contact ${field} "${value}" is not in a contact evidence quote`)
+  }
+
   // Letter case is ignored because the City prints some Spanish headings in capitals ("RECICLAR").
   const caseless = (text: string) => normalizeForQuote(text).toLocaleLowerCase('es')
   function checkSpanish(label: string | undefined, evidence: Quote[], path: string) {

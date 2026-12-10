@@ -4,9 +4,10 @@ import { normalizeForQuote, snapshotBody, validateDataset } from './validate'
 function fixture(): Dataset {
   const english: Quote = { sourceId: 'fixture', lang: 'en', text: 'Fictional widgets go to the test destination.' }
   const spanish: Quote = { sourceId: 'fixture', lang: 'es', text: 'Artilugio ficticio en destino ficticio.' }
+  const contact: Quote = { sourceId: 'fixture', lang: 'en', text: 'Email fixture@example.test or call 000-000-0000.' }
   return {
     city: 'Long Beach, California', scope: english,
-    contact: { email: 'fixture@example.test', phone: '000-000-0000', evidence: [english] },
+    contact: { email: 'fixture@example.test', phone: '000-000-0000', evidence: [contact] },
     sources: [{
       id: 'fixture', url: 'https://www.longbeach.gov/fixture', title: 'Fictional test source',
       publisher: 'City of Long Beach', format: 'html', fetchedAt: '2026-11-17T00:00:00Z',
@@ -22,7 +23,7 @@ function fixture(): Dataset {
   }
 }
 
-const snapshot = 'Fictional widgets go to the test destination.\nArtilugio ficticio en destino ficticio.'
+const snapshot = 'Fictional widgets go to the test destination.\nArtilugio ficticio en destino ficticio.\nEmail fixture@example.test or call 000-000-0000.'
 const readSnapshot = (path: string) => path === 'data/snapshots/fixture.txt' ? snapshot : undefined
 
 // Mutators receive fresh inline fixture values so tests never share mutable data.
@@ -87,6 +88,19 @@ describe('validateDataset', () => {
       'scope.sourceId', 'contact.evidence.0.sourceId', 'destinations.0.action.0.sourceId',
       'rules.0.evidence.0.sourceId', 'rules.0.tips.0.sourceId', 'sources.0.id',
     ]))
+  })
+
+  // The app sends residents to this email address and phone number as the City's, so each must be
+  // in the City's own words, not only next to them.
+  it.each([
+    ['email', 'contact.email', (dataset: Dataset) => { dataset.contact.email = 'other@example.test' }],
+    ['phone', 'contact.phone', (dataset: Dataset) => { dataset.contact.phone = '111-111-1111' }],
+  ] as const)('fails if the contact %s is not in a contact quote', (_name, path, change) => {
+    const dataset = fixture()
+    change(dataset)
+    expect(validateDataset(dataset, readSnapshot)).toEqual([
+      expect.objectContaining({ path }),
+    ])
   })
 
   it('reports missing snapshots and caches each read', () => {

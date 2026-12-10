@@ -69,6 +69,7 @@ These checks run in CI on every push to `main` and on every pull request, and th
 - No search term selects two different rules.
 - Every listed term returns its own rule as an exact answer.
 - Every source is cited at least once.
+- The City email address and phone number the app links to for questions each appear in a quoted City line.
 - No quoted "Month D, YYYY" date is earlier than the day its page was saved, so past events in a City "Upcoming Dates" list are not shown as upcoming.
 
 There is a test named "fails if any rule lacks a source" that removes the evidence from each rule in turn and checks that validation fails.
