@@ -2,7 +2,7 @@
 
 Every field below is drafted for the Arbiter Hacks V1 project form.
 The rules require a public code repository, a demo video of 2 to 3 minutes on YouTube or Vimeo, a written description (what it does, how you built it, what you'd do next), and, for the Theme Track, one paragraph stating the waste problem and how success would be measured.
-The video link is the literal placeholder https://youtu.be/jFwNLfNTOHM until the video is uploaded.
+The video on the project page is https://youtu.be/2V7n8tul4b0, a narrated story video uploaded on 2026-12-10; it replaced the silent 2:55 recording at https://youtu.be/jFwNLfNTOHM.
 The YouTube title, description and tags for the video are under "YouTube upload" below.
 
 ## Project name
@@ -93,49 +93,55 @@ react, typescript, vite, tailwindcss, motion, vitest, testing-library, github-ac
 
 ## Video demo link
 
-https://youtu.be/jFwNLfNTOHM
+https://youtu.be/2V7n8tul4b0
 
-Upload `bin-it-right-demo-captioned.mp4` (2:55, 1920 by 1080, recorded on 2026-12-01 from a production build of the 63-rule dataset) with `bin-it-right-demo.srt` as its English subtitles.
-The recording of 2026-11-18 (2:46) shows the old 62-rule dataset and must not be uploaded.
+This is `demo-v2.mp4`: 1:12, 1920 by 1080, narrated, with English captions burned in.
+It tells a made-up story and shows the live site answering "pizza box", "plastic bag", "battery" and "aluminum foil".
+The narration is a synthetic voice made with ElevenLabs text to speech; nobody recorded it.
+It was uploaded to YouTube as Unlisted on 2026-12-10 and replaced the silent 2:55 recording of 2026-12-01 (https://youtu.be/jFwNLfNTOHM), which showed the site before the landing page was added.
+The video file is not in this repository, because video files are git-ignored.
 
 ## YouTube upload
 
-Use these when uploading the video.
-Vimeo accepts the same text.
+The text used for the upload of 2026-12-10.
 
-### Title (71 characters)
+### Title (78 characters)
 
 ```text
-Bin It Right: the City of Long Beach's own sorting rules, quoted (demo)
+Bin It Right: which Long Beach cart it goes in, in the City's own words (demo)
 ```
 
 ### Description
 
 ```text
-Bin It Right tells a Long Beach resident which cart or drop-off an item goes to, using only the City of Long Beach's published sorting rules.
-Every answer quotes the City's rule word for word, links the City page and shows the date it was saved.
-Ambiguous words get "Did you mean" instead of a guess, and items with no published rule get "No official rule found in this app" with the City's contact details.
-Spanish mode shows the City's own Spanish wording. The app works offline after the first visit and uses no AI model at runtime.
+Bin It Right tells a Long Beach resident which cart or drop-off an item goes to, using the City of Long Beach's own published sorting rules.
+Every answer quotes the City's rule word for word, with the City page it came from and the date that page was saved.
+In this video: a greasy pizza box goes to the green organics cart, a plastic bag goes to the trash, "battery" gets "Did you mean" instead of a guess, and aluminum foil gets "No official rule found in this app" with the City's email and phone.
+
+The scenario in the video is made up.
+The rules are a bundled copy of the City's pages saved Nov 18, 2026, for City-serviced homes in Long Beach only.
+Bin It Right is an independent student project, not a City of Long Beach service.
 
 Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".
-Live app: https://bananatruck.github.io/bin-it-right/
+Live site: https://bananatruck.github.io/bin-it-right/
+App: https://bananatruck.github.io/bin-it-right/app/
 Code: https://github.com/bananatruck/bin-it-right
+Devpost: https://devpost.com/software/bin-it-right-78nf3z
 
-This video has no voice. English captions are burned in.
-Built by AI coding agents directed by the entrant; the project page lists the tools.
+Built by AI coding agents directed by the author
+Narration voice: ElevenLabs
 ```
 
 ### Tags
 
 ```text
-bin it right, long beach, recycling, waste sorting, which bin, composting, household hazardous waste, Arbiter Hacks, Arbiter Hacks V1, hackathon, React, TypeScript, offline web app, accessibility
+bin it right, long beach, recycling, waste sorting, which bin, composting, household hazardous waste, Arbiter Hacks, hackathon, accessibility
 ```
 
 ### Other settings
 
-- Visibility: Public or Unlisted. The rules say YouTube or Vimeo, and either link works when logged out.
+- Visibility: Unlisted. The rules say YouTube or Vimeo, and the link works when logged out.
 - Audience: not made for kids.
-- Subtitles: upload `submission/video/bin-it-right-demo.srt` as English subtitles.
 
 ## AI tools used
 
@@ -148,18 +154,20 @@ The tools, and the role the project record gives each:
 - Grok 4.7 through Cursor (read-only): audited the first dataset against the saved City pages.
 - composer-2.5 through Cursor: added the README badges and the Node engines field.
 - CodeRabbit: automated pull request review of the whole repository.
+- ElevenLabs: the narration voice of the demo video (text to speech).
 
 The app itself uses no AI model at runtime and makes no network calls when searching.
 
 ## Image gallery
 
-Upload from `docs/screenshots/`, in this order (upload them in this numbered order):
+The project page shows these six screenshots of the live site, taken on 2026-12-03 after the landing page was added, in this order.
+They are not stored in this repository; `docs/screenshots/` holds the earlier set.
 
-1. `phone-answer-pizza-box.png`: an answer with the City's quote and source.
-2. `phone-did-you-mean-battery.png`: "Did you mean" for an ambiguous word.
-3. `phone-no-rule.png`: "No official rule found in this app" with the City's contact route.
-4. `phone-spanish-answer.png`: the City's own Spanish wording.
-5. `desktop-home.png`: search and the full rule list.
-6. `desktop-hazardous.png`: a hazardous waste answer with tips.
+1. The landing page: the headline, and the live app answering "pizza box" with Green organics cart in the green painted panel.
+2. Greasy pizza box: Green organics cart, with the City rule "Food-soiled paper (napkins, paper towels, pizza boxes)" and its source.
+3. "Battery" could mean two rules, so it asks "Did you mean": household batteries or lithium batteries, each with its drop-off.
+4. Plastic bag: Trash cart, quoting the City: "Do not put plastic bags ... in your recycling cart", with each source page.
+5. Aluminum foil: "No official rule found in this app", with the City's email, phone and a gap report to copy.
+6. Spanish view: "bolsa de plástico" answers Basura, quoting the City's own Spanish text from its trash guidelines.
 
-Project thumbnail (1280 by 720): a frame from the demo video showing the home page.
+Project thumbnail (1280 by 720): the landing page.
