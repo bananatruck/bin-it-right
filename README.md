@@ -96,7 +96,7 @@ The engine is in `src/engine/`, with unit tests and tests against the real datas
 
 ## Accessibility
 
-- Buttons and links are at least 48 CSS pixels tall (the language and browse source buttons also at least 48 wide); search text is 17 px.
+- Buttons and links are at least 48 CSS pixels tall (the language and browse source buttons also at least 48 wide); search text is 18 px.
 - Every destination has a text label and an icon as well as a colour; text contrast meets WCAG AA.
 - After a search, a one-line status ("item: destination") is announced and focus moves to the labelled answer region; the destination is part of the answer's heading.
 - The destination is read once as a whole: its animated words are hidden from screen readers behind one text copy, and under `prefers-reduced-motion` the answer appears without any reveal.
