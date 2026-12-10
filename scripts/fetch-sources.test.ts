@@ -74,6 +74,19 @@ describe('refresh (round 2 review)', () => {
     expect(readdirSync(join(root, 'src', 'data'))).toEqual(['sources.json'])
   })
 
+  // A snapshot is saved under the City URL it was asked for, so text served from elsewhere after a
+  // redirect must not be saved as the City's page.
+  it('refuses a page that a redirect served from outside longbeach.gov', async () => {
+    const fetchImpl = ((url: string) => {
+      const response = new Response(page(longText))
+      if (url.endsWith('/b/')) Object.defineProperty(response, 'url', { value: 'https://longbeach.example.com/b/' })
+      return Promise.resolve(response)
+    }) as typeof fetch
+    await expect(refresh({ root, specs, fetchImpl, log: () => undefined }))
+      .rejects.toThrow('b: redirected to https://longbeach.example.com/b/, which is not an official City page')
+    expect(readFileSync(join(root, 'src', 'data', 'sources.json'), 'utf8')).toBe('[]\n')
+  })
+
   // "pnpm sources:fetch lb-pain" (a typo for lb-paint) must not report success having fetched nothing.
   it('refuses an unknown source id before fetching anything', async () => {
     const fetchImpl = vi.fn(() => Promise.resolve(new Response(page(longText))))

@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { htmlToText, extractMainContent } from './extract.ts'
+import { isOfficialCityUrl } from '../src/data/schema.ts'
 
 interface SourceSpec {
   id: string
@@ -84,6 +85,10 @@ async function fetchOne(spec: SourceSpec, root: string, fetchImpl: typeof fetch)
     redirect: 'follow',
   })
   if (!response.ok) throw new Error(`${spec.id}: HTTP ${String(response.status)} for ${spec.url}`)
+  // Redirects are followed, and the snapshot is saved under spec.url, so the page that answered must be the City's too.
+  if (response.url !== '' && !isOfficialCityUrl(response.url)) {
+    throw new Error(`${spec.id}: redirected to ${response.url}, which is not an official City page`)
+  }
   const bytes = Buffer.from(await response.arrayBuffer())
   const fetchedAt = new Date().toISOString()
   const sha256 = createHash('sha256').update(bytes).digest('hex')
