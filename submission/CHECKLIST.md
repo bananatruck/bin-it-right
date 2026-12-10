@@ -19,6 +19,9 @@ The steps below need the entrant, because they need a Devpost login or a recordi
 
 ## Steps for the entrant
 
+Status on 2026-12-10: the project is submitted at https://devpost.com/software/bin-it-right-78nf3z with the narrated video https://youtu.be/2V7n8tul4b0 (see "Video demo link" in `DEVPOST.md`).
+The steps below are kept as the record of how the submission was prepared.
+
 1. Log in to Devpost and register for Arbiter Hacks V1 at https://arbiter-hacks-v1.devpost.com/ if not already registered, choosing the Theme Track.
    Registration was not done tonight (agents do not log in or submit on the entrant's behalf).
 2. A new demo video was recorded on 2026-12-01 at 20:20 PST by `pnpm demo:record` from a local production build of the 63-rule dataset: `bin-it-right-demo-captioned.mp4` (2:55, captions burned in, no voice) with `bin-it-right-demo.srt`.
