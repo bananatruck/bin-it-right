@@ -54,6 +54,20 @@ describe('searching parts of terms in the real dataset', () => {
     expect(result.suggestions.map(({ rule }) => rule.id)).toEqual(expect.arrayContaining(['cooking-oil-grease', 'used-motor-oil-filters']))
   })
 
+  // Picking a "Did you mean" choice or a typeahead entry searches for its term. A term that only
+  // asks again ("Oil", the City's heading for cooking oil) would send the resident round in a loop.
+  it.each(['oil', 'used oil', 'oil filter', 'grease', 'battery', 'glass'])('offers only terms that answer their own rule for %j', (query) => {
+    const result = matcher.search(query)
+    const offered = [
+      ...(result.kind === 'suggestions' ? result.suggestions : []),
+      ...matcher.autocomplete(query, 6),
+    ]
+    expect(offered.length).toBeGreaterThan(0)
+    for (const { rule, term } of offered) {
+      expect(matcher.search(term), `${JSON.stringify(term)} for ${rule.id}`).toMatchObject({ kind: 'answer', rule: { id: rule.id } })
+    }
+  })
+
   it.each(['aluminum foil', 'xyzzy', ''])('returns none for %j', (query) => {
     expect(matcher.search(query).kind).toBe('none')
   })
