@@ -48,7 +48,8 @@ describe('hero walkthrough', () => {
     advance(60_000)
     expect(hero.querySelector('.demo__typed')?.textContent).toBe(pausedAt)
     const play = within(hero).getByRole('button', { name: 'Play the walkthrough' })
-    expect(play).toHaveAttribute('aria-pressed', 'true')
+    // The label says what the button does next; a pressed state as well would read "Play, pressed".
+    expect(play).not.toHaveAttribute('aria-pressed')
     fireEvent.click(play)
     advance(120)
     expect(hero.querySelector('.demo__typed')?.textContent).not.toBe(pausedAt)

@@ -67,7 +67,6 @@ export function HeroDemo() {
         <button
           type="button"
           className="painted__pause"
-          aria-pressed={paused}
           onClick={() => { setPaused((value) => !value) }}
         >
           {paused ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
