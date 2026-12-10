@@ -1,5 +1,6 @@
 import { ExternalLink, FileText } from 'lucide-react'
 import { dataset } from '@/data'
+import type { Rule } from '@/data/schema'
 import { useStrings } from '@/i18n/useLocale'
 import { DESTINATION_STYLE, panelClass } from '@/lib/destinationStyle'
 import { formatFetchedDate } from '@/lib/format'
@@ -8,7 +9,7 @@ import { destinationLabel, labelLang, REPO_URL, ruleLabel, rulesByDestination } 
 const sourcesById = new Map(dataset.sources.map((source) => [source.id, source]))
 
 interface BrowseProps {
-  onPick: (term: string) => void
+  onPick: (rule: Rule) => void
 }
 
 // Every rule in the dataset, grouped by where it goes, each with its first source.
@@ -40,7 +41,7 @@ export function BrowseRules({ onPick }: BrowseProps) {
                 const source = first === undefined ? undefined : sourcesById.get(first.sourceId)
                 return (
                   <li key={rule.id} className="browse__row">
-                    <button type="button" className="browse__rule" onClick={() => { onPick(rule.label.en) }}>
+                    <button type="button" className="browse__rule" onClick={() => { onPick(rule) }}>
                       <span lang={labelLang(rule.label, locale)}>{ruleLabel(rule, locale)}</span>
                     </button>
                     {source !== undefined && (

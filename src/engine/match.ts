@@ -139,7 +139,17 @@ export function createMatcher(dataset: Dataset) {
     return results
   }
 
-  return { search, autocomplete, destinationFor, rules: dataset.rules, destinations: dataset.destinations }
+  // The words to search for to show a rule: its English heading when that answers, otherwise its
+  // first listed term. A heading such as "Oil" (cooking oil) asks "Did you mean" when searched.
+  function answerTerm(rule: Rule): string {
+    const heading = index.get(normalize(rule.label.en).normalized)
+    if (heading?.rule.id === rule.id) return rule.label.en
+    const term = rule.terms.find((entry) => index.get(normalize(entry).normalized)?.rule.id === rule.id)
+    if (term === undefined) throw new Error(`No search term answers rule "${rule.id}"`)
+    return term
+  }
+
+  return { search, autocomplete, answerTerm, destinationFor, rules: dataset.rules, destinations: dataset.destinations }
 }
 
 export type Matcher = ReturnType<typeof createMatcher>

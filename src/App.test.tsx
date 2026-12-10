@@ -230,3 +230,16 @@ describe('round 3 review', () => {
     expect(links[0]?.getAttribute('href')).toMatch(/\/blob\/[0-9a-f]{40}\/data\/snapshots\/[a-z0-9-]+\.txt$/)
   })
 })
+
+describe('browsing every rule', () => {
+  // A row searches for its rule. The City's heading for cooking oil is the bare word "Oil", which
+  // asks which oil is meant when typed, so the row must not search for the heading alone.
+  it('answers with the rule of the row that was picked, even when its heading alone is ambiguous', async () => {
+    const user = renderApp()
+    const browse = screen.getByRole('complementary', { name: 'Browse every official rule' })
+    await user.click(within(browse).getByRole('button', { name: 'Oil' }))
+    const region = answer()
+    expect(within(region).getByRole('heading', { level: 3, name: 'Oil' })).toBeInTheDocument()
+    expect(within(region).queryByText('Did you mean one of these?')).not.toBeInTheDocument()
+  })
+})

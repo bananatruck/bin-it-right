@@ -68,6 +68,15 @@ describe('searching parts of terms in the real dataset', () => {
     }
   })
 
+  it('gives every rule a term that answers it, for the browse list to search', () => {
+    for (const rule of dataset.rules) {
+      expect(matcher.search(matcher.answerTerm(rule)), rule.id).toMatchObject({ kind: 'answer', rule: { id: rule.id } })
+    }
+    const cookingOil = dataset.rules.find((rule) => rule.id === 'cooking-oil-grease')
+    if (cookingOil === undefined) throw new Error('Missing cooking-oil-grease')
+    expect(matcher.answerTerm(cookingOil)).toBe('cooking oil')
+  })
+
   it.each(['aluminum foil', 'xyzzy', ''])('returns none for %j', (query) => {
     expect(matcher.search(query).kind).toBe('none')
   })

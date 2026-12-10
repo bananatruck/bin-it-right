@@ -106,7 +106,7 @@ export default function App() {
             <aside aria-labelledby="browse-title" className="min-w-0">
               <h2 id="browse-title" className="section-title">{t.browseTitle}</h2>
               <p className="note">{t.browseIntro}</p>
-              <BrowseRules onPick={runSearch} />
+              <BrowseRules onPick={(rule) => { runSearch(matcher.answerTerm(rule)) }} />
             </aside>
           </main>
 
