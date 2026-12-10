@@ -85,7 +85,7 @@ Matching is deterministic and runs entirely in the browser.
 
 1. Normalise: Unicode decomposition, accents removed, lowercase, punctuation to spaces.
 2. Drop a short listed set of filler words such as "the", "my", "old", "empty", "el", "de".
-3. Make each word singular with a small listed rule set (`boxes` to `box`, `batteries` to `battery`, `botellas` to `botella`), with exceptions such as `glass` and `mattress`.
+3. Make each word singular with a small listed rule set (`boxes` to `box`, `batteries` to `battery`, `botellas` to `botella`), with exceptions such as `glass` and `mattress`, and a listed `-es` plural for each Spanish noun that ends in a consonant (`colchones` to `colchon`).
 4. Exact match against the explicit term list: that is the only way to get an answer.
 5. Otherwise score every term by the best of three measures: whole-phrase Damerau-Levenshtein similarity; how much of the term appears in the query (a typo-tolerant word counts by its similarity); and how much of the query appears in the term, weighted 0.85 (an exact word counts 1, a typo-tolerant word 0.95).
 6. Terms scoring 0.8 or more are offered as "Did you mean", one per rule, at most five, in a fixed order.

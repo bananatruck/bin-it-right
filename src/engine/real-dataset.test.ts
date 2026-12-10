@@ -1,5 +1,6 @@
 import { dataset } from '@/data'
 import { createMatcher } from './match'
+import { normalize } from './normalize'
 
 const matcher = createMatcher(dataset)
 
@@ -75,6 +76,25 @@ describe('searching parts of terms in the real dataset', () => {
     const cookingOil = dataset.rules.find((rule) => rule.id === 'cooking-oil-grease')
     if (cookingOil === undefined) throw new Error('Missing cooking-oil-grease')
     expect(matcher.answerTerm(cookingOil)).toBe('cooking oil')
+  })
+
+  // Spanish nouns that end in a consonant take -es in the plural ("colchón", "colchones"). A resident
+  // typing the plural of a listed Spanish term gets that term's answer, as "pilas" does for "pila".
+  it.each([
+    ['colchones', 'mattresses'], ['sillones', 'furniture'], ['celulares', 'e-waste'], ['panes', 'bread-pasta'],
+    ['flores', 'leaves-flowers-twigs-branches'], ['aerosoles', 'spray-paint-aerosols'], ['árboles de navidad', 'holiday-trees'],
+    ['televisores', 'computers-monitors-televisions'], ['refrigeradores', 'appliances'], ['limpiadores', 'household-cleaners'],
+  ])('answers the Spanish plural %j like its singular', (query, id) => {
+    expect(matcher.search(query)).toMatchObject({ kind: 'answer', rule: { id } })
+  })
+
+  // Words of listed Spanish terms that end in a consonant and are not nouns a resident would type in
+  // the plural: English loanwords (their plural is English), function words, a verb and modifiers.
+  const notPluralNouns = new Set(['box', 'spring', 'film', 'thinner', 'con', 'en', 'por', 'y', 'donar', 'navidad', 'jardin', 'construccion', 'motor'])
+  it('makes the -es plural of every consonant-final noun in a Spanish term singular again', () => {
+    const nouns = new Set(dataset.rules.flatMap((rule) => [...rule.termsEs, ...(rule.label.es === undefined ? [] : [rule.label.es])])
+      .flatMap((term) => normalize(term).surfaceTokens).filter((word) => /[^aeious]$/.test(word) && !notPluralNouns.has(word)))
+    for (const noun of nouns) expect(normalize(`${noun}es`).normalized, noun).toBe(normalize(noun).normalized)
   })
 
   it.each(['aluminum foil', 'xyzzy', ''])('returns none for %j', (query) => {
