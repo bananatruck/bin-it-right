@@ -74,6 +74,15 @@ describe('refresh (round 2 review)', () => {
     expect(readdirSync(join(root, 'src', 'data'))).toEqual(['sources.json'])
   })
 
+  // "pnpm sources:fetch lb-pain" (a typo for lb-paint) must not report success having fetched nothing.
+  it('refuses an unknown source id before fetching anything', async () => {
+    const fetchImpl = vi.fn(() => Promise.resolve(new Response(page(longText))))
+    await expect(refresh({ root, specs, only: new Set(['a', 'c']), fetchImpl, log: () => undefined }))
+      .rejects.toThrow('Unknown source id "c"')
+    expect(fetchImpl).not.toHaveBeenCalled()
+    expect(readFileSync(join(root, 'src', 'data', 'sources.json'), 'utf8')).toBe('[]\n')
+  })
+
   it('stages every file before replacing any original (round 3 follow-up)', async () => {
     const fetchImpl = (() => Promise.resolve(new Response(page(longText)))) as typeof fetch
     const written: string[] = []

@@ -126,6 +126,9 @@ export async function refresh(options: RefreshOptions = {}): Promise<ManifestEnt
   const log = options.log ?? ((line: string) => { console.log(line) })
   const writeFile = options.writeFile ?? ((path: string, data: string) => { writeFileSync(path, data) })
   const manifestPath = join(root, 'src', 'data', 'sources.json')
+  for (const id of only) {
+    if (!specs.some((spec) => spec.id === id)) throw new Error(`Unknown source id "${id}"`)
+  }
   mkdirSync(join(root, 'data', 'snapshots'), { recursive: true })
   mkdirSync(join(root, 'data', 'raw'), { recursive: true })
   const previous: ManifestEntry[] = existsSync(manifestPath)
