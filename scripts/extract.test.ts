@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { htmlToText } from './extract.ts'
+import { decodeEntities, htmlToText } from './extract.ts'
 
 describe('htmlToText (round 4)', () => {
   it('joins text split across adjacent inline elements, as a browser renders it', () => {
@@ -16,5 +16,17 @@ describe('htmlToText (round 4)', () => {
   it('still breaks lines at block elements', () => {
     expect(htmlToText('<ul><li>House paint</li><li>Primers</li></ul><p>Stains</p>')).toBe('House paint\nPrimers\nStains')
     expect(htmlToText('<td>a</td><td>b</td>')).toBe('a\nb')
+  })
+})
+
+describe('decodeEntities', () => {
+  it('decodes named, decimal and hexadecimal entities', () => {
+    expect(decodeEntities('Tom &amp; Jerry &#8217;s &#x2019; &nbsp;')).toBe('Tom & Jerry ’s ’  ')
+  })
+
+  // A browser shows U+FFFD for a numeric entity that is not a Unicode scalar value (HTML, "numeric
+  // character reference end state"); one malformed entity must not abort the whole source refresh.
+  it.each(['&#x110000;', '&#99999999;', '&#0;', '&#xD800;'])('replaces the invalid code point %s instead of throwing', (entity) => {
+    expect(decodeEntities(`a ${entity} b`)).toBe('a \uFFFD b')
   })
 })

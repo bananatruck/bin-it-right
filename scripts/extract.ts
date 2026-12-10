@@ -23,10 +23,16 @@ const NAMED_ENTITIES: Record<string, string> = {
   zwj: '',
 }
 
+// A numeric entity that is not a Unicode scalar value (zero, a surrogate, or past U+10FFFF) reads as
+// U+FFFD, as in a browser, instead of throwing.
+function fromCodePoint(code: number): string {
+  return code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff) ? String.fromCodePoint(code) : '\uFFFD'
+}
+
 export function decodeEntities(text: string): string {
   return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, body: string) => {
-    if (body.startsWith('#x') || body.startsWith('#X')) return String.fromCodePoint(parseInt(body.slice(2), 16))
-    if (body.startsWith('#')) return String.fromCodePoint(parseInt(body.slice(1), 10))
+    if (body.startsWith('#x') || body.startsWith('#X')) return fromCodePoint(parseInt(body.slice(2), 16))
+    if (body.startsWith('#')) return fromCodePoint(parseInt(body.slice(1), 10))
     return NAMED_ENTITIES[body.toLowerCase()] ?? whole
   })
 }
