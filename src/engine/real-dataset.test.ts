@@ -69,7 +69,8 @@ describe('searching parts of terms in the real dataset', () => {
     }
   })
 
-  it('gives every rule a term that answers it, for the browse list to search', () => {
+  // Exhaustive: one full search per rule, so it gets a longer timeout than the default (as in dataset.test.ts).
+  it('gives every rule a term that answers it, for the browse list to search', { timeout: 60_000 }, () => {
     for (const rule of dataset.rules) {
       expect(matcher.search(matcher.answerTerm(rule)), rule.id).toMatchObject({ kind: 'answer', rule: { id: rule.id } })
     }
